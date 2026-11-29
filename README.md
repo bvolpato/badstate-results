@@ -7,13 +7,17 @@
   </picture>
 </p>
 
-Results of badstate, a program that finds implicit invariants in code and the runs that break them. The [website](https://bvolpato.github.io/badstate-results/) shows what it does, with a live demo.
+What [badstate](https://github.com/bvolpato/badstate) found: proofs, exact results, and counterexamples in algorithms, concurrent code, and distributed systems. The [website](https://bvolpato.github.io/badstate/results/) shows each claim with its traces and proofs.
 
-| Result | Kind | What it says |
-| --- | --- | --- |
-| [Exactly four orderings for a lock-free queue](results/exactly-four-orderings-for-a-lock-free-queue/README.md) | exact-result | All 64 choices of memory orderings for a queue with one producer and one consumer, checked by a weak-memory model and by the Rust code. Four are safe, and the weakest of them is unique. |
-| [badstate finds seven faults in badstate](results/badstate-finds-seven-faults-in-badstate/README.md) | self-check | A TLA+ model of the job protocol, and an independent reader of that model, found seven faults in the first versions of the controller and the worker. |
-| [Binary search and merge sort, proved and explained](results/binary-search-and-merge-sort-proved-and-explained/README.md) | proof | Lean proofs for every array and every list, split into statements that machines check in any order, next to the 32-bit fault that stayed in the Java library for about nine years. |
+## Latest of 3
+
+| Date | Result | Kind | What it says |
+| --- | --- | --- | --- |
+| 2026-11-28 | [badstate finds seven faults in badstate](results/2026-11/badstate-finds-seven-faults-in-badstate/README.md) | self-check | A TLA+ model of the job protocol, and an independent reader of that model, found seven faults in the first versions of the controller and the worker. |
+| 2026-11-28 | [Binary search and merge sort, proved and explained](results/2026-11/binary-search-and-merge-sort-proved-and-explained/README.md) | proof | Lean proofs for every array and every list, split into statements that machines check in any order, next to the 32-bit fault that stayed in the Java library for about nine years. |
+| 2026-11-28 | [Exactly four orderings for a lock-free queue](results/2026-11/exactly-four-orderings-for-a-lock-free-queue/README.md) | exact-result | All 64 choices of memory orderings for a queue with one producer and one consumer, checked by a weak-memory model and by the Rust code. Four are safe, and the weakest of them is unique. |
+
+By month: [2026-11](results/2026-11/README.md)
 
 ## Check them yourself
 
@@ -24,8 +28,24 @@ export LEAN=/path/to/lean-4.36.0
 rerun/binary-search/BS-001-lean/assembly/run.sh
 ```
 
-`systems/` is a badstate ledger. Its records are those of the recorded runs, with coarse times and with other names for runs, attempts, and sandboxes. The program is not public yet. Some comments name its files.
+With badstate, the repository is a ledger:
 
-Each result names its bounds and assumptions. A verdict about a model is not a verdict about code. Each result has run on at least two machines, has controls with known answers, and has a reader who did not write its formal statement. The reader was an agent.
+```sh
+badstate verify .                  # each file, each record, and each verdict
+badstate check BS-001 --force      # run it again on your machine
+```
 
-`SHA256SUMS` lists every file. The text is under [CC BY 4.0](LICENSE-TEXT.md), and the code is under the [MIT license](LICENSE).
+## What is here
+
+| Path | Holds |
+| --- | --- |
+| `results/<month>/<name>/` | One result: its story, its limits, its evidence, and the digest of each file that it rests on |
+| `systems/<name>/` | The ledger: claims, models, proofs, readings, and one record per run |
+| `rerun/<system>/<check>/` | Scripts that run without badstate |
+| `index.jsonl` | One line per result, for programs |
+
+A result is one commit. It is final: it keeps the identity of each job and the digest of each file. A new result adds files, and changes no file of another result.
+
+The records are those of the real runs, with other names for runs, attempts, and sandboxes. A record has the date of its run, and no date after the date of its result. It has no time of day. Each result has run on at least two machines, has controls with known answers, and has a reader who did not write its formal statement. The reader was an agent. A verdict about a model is not a verdict about code.
+
+The text is under [CC BY 4.0](LICENSE-TEXT.md), and the code is under the [MIT license](LICENSE).

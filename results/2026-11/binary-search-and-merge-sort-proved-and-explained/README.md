@@ -40,7 +40,7 @@ Verdict: **holds**.
 - Assumes: Indexes are natural numbers without a limit. BS-003 covers machine integers.
 - Assumes: The program is a Lean function. It is not the source of a library.
 
-Files: [systems/binary-search](../../systems/binary-search)
+Files: [systems/binary-search](../../../systems/binary-search)
 
 ### Binary search reads few elements
 
@@ -56,7 +56,7 @@ Verdict: **holds**.
 - Bounds: None. The proof covers every array of integers and every value.
 - Assumes: The function `reads` counts the probes of the loop. Each probe counts as one read.
 
-Files: [systems/binary-search](../../systems/binary-search)
+Files: [systems/binary-search](../../../systems/binary-search)
 
 ### The safe midpoint stays in the window
 
@@ -71,7 +71,7 @@ Verdict: **holds**.
 
 - Bounds: 32-bit signed integers, every pair with 0 <= lo < hi.
 
-Files: [systems/binary-search](../../systems/binary-search)
+Files: [systems/binary-search](../../../systems/binary-search)
 
 ### The classic midpoint stays in the window
 
@@ -96,7 +96,7 @@ Verdict: **refuted**. This sentence is false.
 }
 ```
 
-Files: [systems/binary-search](../../systems/binary-search)
+Files: [systems/binary-search](../../../systems/binary-search)
 
 ### Merge sort is correct
 
@@ -113,7 +113,7 @@ Verdict: **holds**.
 - Bounds: None. The proof covers every list of integers.
 - Assumes: The program is a Lean function on lists. SO-002 checks an array program in Python.
 
-Files: [systems/sorting](../../systems/sorting)
+Files: [systems/sorting](../../../systems/sorting)
 
 ### The array merge sort is correct and stable
 
@@ -129,7 +129,7 @@ Verdict: **holds**.
 
 - Bounds: All arrays of 0 to 7 elements with keys 0, 1, and 2. That is 3,280 arrays.
 
-Files: [systems/sorting](../../systems/sorting)
+Files: [systems/sorting](../../../systems/sorting)
 
 ### There is only one correct answer
 
@@ -145,7 +145,7 @@ Verdict: **holds**.
 
 - Bounds: None. The proof covers every list of integers.
 
-Files: [systems/sorting](../../systems/sorting)
+Files: [systems/sorting](../../../systems/sorting)
 
 ## Limits
 
@@ -157,14 +157,14 @@ Known. Both proofs are classic exercises.
 
 ## Check it yourself
 
-Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../rerun/TOOLS.md).
+Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../../rerun/TOOLS.md).
 
-- [BS-001, Lean proof for every array](../../rerun/binary-search/BS-001-lean)
-- [BS-002, Lean proof of the read count](../../rerun/binary-search/BS-002-lean)
-- [BS-003, Z3 over all windows, about 2^61](../../rerun/binary-search/BS-003-z3)
-- [BS-004, Z3 looks for a window that breaks it](../../rerun/binary-search/BS-004-z3)
-- [SO-001, Lean proof for every list](../../rerun/sorting/SO-001-lean)
-- [SO-002, Every array in the bounds](../../rerun/sorting/SO-002-exhaustive)
-- [SO-003, Lean proof for every list](../../rerun/sorting/SO-003-lean)
+- [BS-001, Lean proof for every array](../../../rerun/binary-search/BS-001-lean)
+- [BS-002, Lean proof of the read count](../../../rerun/binary-search/BS-002-lean)
+- [BS-003, Z3 over all windows, about 2^61](../../../rerun/binary-search/BS-003-z3)
+- [BS-004, Z3 looks for a window that breaks it](../../../rerun/binary-search/BS-004-z3)
+- [SO-001, Lean proof for every list](../../../rerun/sorting/SO-001-lean)
+- [SO-002, Every array in the bounds](../../../rerun/sorting/SO-002-exhaustive)
+- [SO-003, Lean proof for every list](../../../rerun/sorting/SO-003-lean)
 
 Evidence digest: `5fdac95f389a180568db95e71b8f73b143e01b72ef49acd97828e02c67117375`

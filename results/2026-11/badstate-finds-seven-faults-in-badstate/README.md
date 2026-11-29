@@ -43,7 +43,7 @@ Verdict: **holds**.
 - Assumes: A worker reports a death only if the process is certainly gone, and a failure only if no result exists. Tests cover a killed runner, a death and a signal after the result, and a failed probe.
 - Assumes: A worker error gives up only attempts that the queue does not know as running.
 
-Files: [systems/badstate-protocol](../../systems/badstate-protocol)
+Files: [systems/badstate-protocol](../../../systems/badstate-protocol)
 
 ### Every job ends, and files do not stay
 
@@ -65,7 +65,7 @@ Verdict: **holds**.
 - Assumes: A worker reports a deletion only when the files are gone, and the controller asks again about the others. A test checks the worker.
 - Assumes: Enough hosts can run the job. Without them, the real controller returns and the job stays open.
 
-Files: [systems/badstate-protocol](../../systems/badstate-protocol)
+Files: [systems/badstate-protocol](../../../systems/badstate-protocol)
 
 ### The real queue follows the rules of the model
 
@@ -86,7 +86,7 @@ Verdict: **holds**.
 
 - Bounds: One log of one real run on three hosts. The controller and one runner were killed, the late result of an attempt that was given up counted, and a new controller finished.
 
-Files: [systems/badstate-protocol](../../systems/badstate-protocol)
+Files: [systems/badstate-protocol](../../../systems/badstate-protocol)
 
 ### Two results of one job come from two hosts
 
@@ -117,7 +117,7 @@ The run that breaks it:
 12. The controller copies the result of attempt 1 into memory.
 13. The queue stores the result of attempt 1.
 
-Files: [systems/badstate-protocol](../../systems/badstate-protocol)
+Files: [systems/badstate-protocol](../../../systems/badstate-protocol)
 
 ## Limits
 
@@ -129,12 +129,12 @@ Known. Model checking a job queue is common practice.
 
 ## Check it yourself
 
-Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../rerun/TOOLS.md).
+Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../../rerun/TOOLS.md).
 
-- [BP-001, Every schedule with crashes](../../rerun/badstate-protocol/BP-001-tlc)
-- [BP-002, Progress under fairness](../../rerun/badstate-protocol/BP-002-tlc)
-- [BP-003, A log of a real run on several hosts](../../rerun/badstate-protocol/BP-003-trace)
-- [BP-003, A log of a run with a killed controller, a dead runner, and a late result](../../rerun/badstate-protocol/BP-003-crash)
-- [BP-004, A late result from a lost host](../../rerun/badstate-protocol/BP-004-tlc)
+- [BP-001, Every schedule with crashes](../../../rerun/badstate-protocol/BP-001-tlc)
+- [BP-002, Progress under fairness](../../../rerun/badstate-protocol/BP-002-tlc)
+- [BP-003, A log of a real run on several hosts](../../../rerun/badstate-protocol/BP-003-trace)
+- [BP-003, A log of a run with a killed controller, a dead runner, and a late result](../../../rerun/badstate-protocol/BP-003-crash)
+- [BP-004, A late result from a lost host](../../../rerun/badstate-protocol/BP-004-tlc)
 
 Evidence digest: `6cbbd3a8f00cbc935485f70138c21e6b3ebbf8f0f079cd3816ff7ad9a670acd8`

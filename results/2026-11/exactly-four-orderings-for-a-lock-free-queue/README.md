@@ -43,7 +43,7 @@ Verdict: **holds**.
 - Assumes: Loom does not model load buffering, and treats SeqCst loads as Acquire.
 - Assumes: One producer and one consumer.
 
-Files: [systems/spsc-queue](../../systems/spsc-queue)
+Files: [systems/spsc-queue](../../../systems/spsc-queue)
 
 ### Items arrive in order
 
@@ -60,7 +60,7 @@ Verdict: **holds**.
 - Bounds: 1 to 3 slots and 4 items. All schedules and all allowed loads. This is a safety check, and does not say that an item arrives.
 - Assumes: The memory model is release-acquire with relaxed accesses. It does not include load buffering.
 
-Files: [systems/spsc-queue](../../systems/spsc-queue)
+Files: [systems/spsc-queue](../../../systems/spsc-queue)
 
 ### Old indexes are safe for every capacity
 
@@ -80,7 +80,7 @@ Verdict: **holds**.
 - Assumes: A counter never overflows. A 64-bit counter needs centuries for that.
 - Assumes: A published slot is fully visible. SQ-001 shows which orderings give both facts.
 
-Files: [systems/spsc-queue](../../systems/spsc-queue)
+Files: [systems/spsc-queue](../../../systems/spsc-queue)
 
 ## Limits
 
@@ -93,11 +93,11 @@ Known. These orderings for a ring buffer are textbook knowledge. The exhaustive 
 
 ## Check it yourself
 
-Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../rerun/TOOLS.md).
+Each script has the exact inputs and commands of one recorded run. It needs only the tools in [TOOLS.md](../../../rerun/TOOLS.md).
 
-- [SQ-001, Weak-memory model, all 64 choices](../../rerun/spsc-queue/SQ-001-tlc)
-- [SQ-001, The Rust code under Loom, all 64 choices](../../rerun/spsc-queue/SQ-001-loom)
-- [SQ-002, Weak-memory model with three sizes](../../rerun/spsc-queue/SQ-002-tlc)
-- [SQ-003, Lean proof for every capacity](../../rerun/spsc-queue/SQ-003-lean)
+- [SQ-001, Weak-memory model, all 64 choices](../../../rerun/spsc-queue/SQ-001-tlc)
+- [SQ-001, The Rust code under Loom, all 64 choices](../../../rerun/spsc-queue/SQ-001-loom)
+- [SQ-002, Weak-memory model with three sizes](../../../rerun/spsc-queue/SQ-002-tlc)
+- [SQ-003, Lean proof for every capacity](../../../rerun/spsc-queue/SQ-003-lean)
 
 Evidence digest: `c50b7041637039b0828eecee40e922fd83c5ac761dcbb1f0118e9152c909802b`
