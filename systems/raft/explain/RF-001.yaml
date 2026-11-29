@@ -1,0 +1,48 @@
+claim: RF-001
+author: the agent that built this system
+summary:
+- text: A leader wins a term with a quorum of votes, and commits an entry when a quorum has it. The two
+    quorums share a server, and that server carries the entry to the next leader.
+  refs:
+  - obligation:lean/win
+- text: The proof says it without time. For each entry that a leader made, either every later leader has
+    it, or a quorum has left that term without it, and then it can never be committed.
+  refs:
+  - obligation:lean/win
+  - obligation:lean/invariant
+- text: A new entry of an old leader is already dead, because the quorum of the newer leader is in a later
+    term.
+  refs:
+  - obligation:lean/propose
+- text: A follower cuts its log only where it differs, and it can stop after each entry that it removes or
+    writes. What the old log and the log of the leader have in common stays.
+  refs:
+  - obligation:lean/accept
+  - obligation:lean/cut
+- text: Entries can reach a disk before the term of their message does. A server with such an entry cannot
+    win an election in an earlier term, because the voters of the later term have left it.
+  refs:
+  - obligation:lean/early
+  - obligation:lean/win
+- text: 'Each step of the protocol is one proof, and machines checked them apart. Four theorems follow:
+    one leader per term, equal logs, complete leaders, and equal applications.'
+  refs:
+  - obligation:lean/electionSafety
+  - obligation:lean/logMatching
+  - obligation:lean/leaderCompleteness
+  - obligation:lean/stateMachineSafety
+- text: Storage quorums do not need to meet each other. Election quorums do, because a vote makes the
+    leader of a term unique.
+  refs:
+  - obligation:lean/electionSafety
+- text: 'Two controls give runs that break it: quorums that do not meet, and a leader that commits an
+    entry of an earlier term. The second run is Figure 8 of the Raft paper.'
+  refs:
+  - obligation:lean/meetingIsNeeded
+  - obligation:lean/ownTermIsNeeded
+next:
+- text: The same method can cover snapshots and changes of membership.
+  refs: []
+- text: RF-003 runs a real implementation.
+  refs:
+  - claim:RF-003

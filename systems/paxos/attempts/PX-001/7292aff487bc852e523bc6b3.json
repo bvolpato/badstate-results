@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "7292aff487bc852e523bc6b3",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "21a29160602cd3a6a1373ad66432fa2f862765ee9c76111017259b39fc0e89ae",
+  "Paxos/Needed.lean": "fad748c72670bbac21ed65d6a8447cfde14886aecb5491b235a06ee67620702b",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "09d13379e96a22b63a83bef5739a4731e47b9d7a1230a0b0375ddeed6d903a7b",
+ "max_rss_mb": 1284,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Paxos/Needed.lean",
+   "id": "meetingIsNeeded",
+   "kernel": true,
+   "proved": true,
+   "statement": "Paxos.MeetingIsNeeded",
+   "type": "Paxos.MeetingIsNeeded",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910400.14,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:meetingIsNeeded",
+ "wall_ms": 14242
+}

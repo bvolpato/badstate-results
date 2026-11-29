@@ -1,0 +1,36 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "9739000dd5d57c46ff8c2474",
+ "check": "tlc",
+ "claim": "PX-002",
+ "engine": "tlc",
+ "host": "w6",
+ "inputs": {
+  "Paxos.cfg": "97cf5c7c5d4030116cc10d5d498565e20e87101df13242a3fb08d965d0b41949",
+  "Paxos.tla": "dab16d341eb04af11bdaec3c055763bcfc4fcd2598d1469d0d8fb6ca4c66459c"
+ },
+ "job_id": "8ac5e3108f0aef429f2a8bcbee69baa8a97c6c98bc78ce8eea6ec734e5e7fdfe",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 19,
+   "distinct": 1824,
+   "states": 4613
+  },
+  "strength": "bounded",
+  "summary": "TLC explored all 1824 states in the bounds.",
+  "verdict": "holds"
+ },
+ "role": "control",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910415.85,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:q4-4",
+ "wall_ms": 2297
+}

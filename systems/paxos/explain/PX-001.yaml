@@ -1,0 +1,29 @@
+claim: PX-001
+author: the agent that built this system
+summary:
+- text: If the quorums meet, Paxos is safe. A proposal of a ballot comes with a quorum that left each
+    lower ballot, and that voted there for nothing else.
+  refs:
+  - obligation:lean/meetingIsEnough
+- text: If they do not meet, Paxos is not safe. One ballot chooses a value with a quorum. A later ballot
+    asks a quorum that did not see it, and chooses another value. The proof builds this run.
+  refs:
+  - obligation:lean/meetingIsNeeded
+- text: So the condition is exact. It is the condition of Relaxed Paxos, and no weaker one works.
+  refs:
+  - obligation:lean/exact
+- text: With sizes it becomes p + q > n. Four acceptors can ask three and tell two.
+  refs:
+  - obligation:lean/sizes
+- text: 'The statement about safety is not empty: Paxos can choose each value.'
+  refs:
+  - obligation:lean/canChoose
+- text: A control shows that the proposer must take the highest vote. A proposer that takes any vote chooses
+    two values with majorities.
+  refs:
+  - obligation:lean/highestIsNeeded
+next:
+- text: 'Raft needs more: its election quorums must also meet each other, because votes make its leaders
+    unique.'
+  refs:
+  - claim:raft/RF-001

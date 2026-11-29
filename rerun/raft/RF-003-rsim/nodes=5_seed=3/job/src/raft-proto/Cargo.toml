@@ -1,0 +1,17 @@
+# raft-proto 0.7.0 of the TiKV project, under Apache-2.0. The only change is that the message code, which its build
+# makes with protoc, is here as a file. A build then needs no tool besides Rust.
+[package]
+name = "raft-proto"
+version = "0.7.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+lazy_static = "1"
+prost = "0.11"
+protobuf = "2"
+
+[features]
+default = ["prost-codec"]
+prost-codec = []
+protobuf-codec = []

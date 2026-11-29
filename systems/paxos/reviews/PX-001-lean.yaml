@@ -1,0 +1,9 @@
+claim: PX-001
+check: lean
+digest: 9e3a6e8f609ff8052f69f7280651a79e3e08b8c5a7ba6112a8b21f2dccbc04ad
+author: the agent that built this system
+reader: independent reader agent
+verdict: faithful
+notes: Usable and Meet match the sentence, ballots start at 1, and CanChoose shows that the statement
+  is not empty. A vote stays, so one state covers all times. Sizes assumes p and q from 1 to n, the same
+  in each ballot.

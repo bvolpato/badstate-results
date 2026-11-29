@@ -1,0 +1,55 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "f175973f723050e516044795",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "b83291277e025c1b4cc2cb2acc349daf7b4c8606bceb7542cbf9544c1c073e7e",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "Raft/Vote.lean": "b6c2f0c57c449a01aea2532792f4cd5e569c71ebf067c8a17398e0379c997a1f",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "86eebf207ccbe91c84be13be617496dce102485ae7d23f06fdc7aa819d3b7ace",
+ "max_rss_mb": 1282,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Vote.lean",
+   "id": "vote",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsVote",
+   "type": "Raft.KeepsVote",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910400.2,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:vote",
+ "wall_ms": 10750
+}

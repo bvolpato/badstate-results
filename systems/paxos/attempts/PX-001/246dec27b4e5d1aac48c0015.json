@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "246dec27b4e5d1aac48c0015",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "w5",
+ "inputs": {
+  "BadstateAudit.lean": "d75e78d8f04f534fb04953afd79510da381674155f08239e475097de4e5f9eb9",
+  "Paxos/Controls.lean": "471729596536adb0de22f327c9f39a4c6b93416a5f645c7f0417e6122add5f0c",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "3869bf7df133f50411108f4ed3c1d1d74b06a6891152f91bf24e18c1f9dc0512",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/Paxos/Controls.lean",
+   "id": "highestIsNeeded",
+   "kernel": true,
+   "proved": true,
+   "statement": "Paxos.HighestIsNeeded",
+   "type": "Paxos.HighestIsNeeded",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910402.91,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:highestIsNeeded",
+ "wall_ms": 14864
+}

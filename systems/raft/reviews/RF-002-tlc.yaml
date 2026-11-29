@@ -1,0 +1,13 @@
+claim: RF-002
+check: tlc
+digest: d4c83a29f9f941843dab72d1c68774c592b896cbb096c74962ad979f6edac632
+author: the agent that built this system
+reader: third reader agent
+verdict: faithful
+notes: The twelve constants remove the rules that the titles name, and the bounds list what the runs use.
+  The runs with all rules hold at the same bounds, so each fault comes from its rule. The model has no
+  step in which a server only hears of a higher term. Later timeouts can stand for it, and my run with
+  that step, at two messages, also holds. An entry is its term and its leader. That is enough, because
+  a leader adds one entry per place in its term. The sentence that RF-001 covers writes that stop in between
+  is true only after the assumptions of RF-001 state the order of cuts, entries, and the term. It is not
+  a part of this check.

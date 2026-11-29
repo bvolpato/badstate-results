@@ -1,0 +1,35 @@
+id: RF-003
+title: The raft crate keeps the promises of Raft
+statement: >-
+  In the runs of this harness, the released raft crate 0.7.0 has at most one leader per term, all nodes
+  apply the same entry at each place, and no node stops itself. Messages are lost, repeated, and delayed, and nodes
+  restart with what is on their disks.
+kind: invariant
+origin: hypothesis
+why: A proof about a model says nothing about code. TiKV uses this crate.
+depends_on: [RF-001]
+checks:
+  - id: rsim
+    title: Random runs of the real crate
+    engine: cargo
+    subject: code
+    bounds: Random schedules. 120,000 runs of 500 steps per point, with 3 or 5 nodes and 3 seeds.
+    assumptions:
+      - The harness starts elections, so the random timer of the crate has no effect.
+      - The storage of the crate in memory stands for a disk. A write happens as a whole or not at all.
+      - Snapshots, changes of membership, and reads are not covered.
+      - A node that restarts applies its entries again from the start.
+      - The message code of raft-proto 0.7.0 is in the harness as a file, as protoc makes it.
+    config:
+      crate: harness/rsim
+      target: bin:rsim
+      constants: {runs: 120000, steps: 500}
+      wall_s: 3000
+    matrix:
+      nodes: [3, 5]
+      seed: [1, 2, 3]
+    controls:
+      - {id: forget-vote, title: "A restart forgets the vote", set: {constants: {mutate: forget-vote, nodes: 3, seed: 1}}}
+      - {id: forget-term, title: "A restart forgets the term and the vote, and knows only the term of its last entry", set: {constants: {mutate: forget-term, nodes: 3, seed: 1}}}
+      - {id: send-first, title: "A node answers before its write to disk", set: {constants: {mutate: send-first, nodes: 3, seed: 1}}}
+      - {id: old-terms, title: "A message of an old term looks new", set: {constants: {mutate: old-terms, nodes: 3, seed: 1}}}

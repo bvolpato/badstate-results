@@ -1,0 +1,8 @@
+claim: PX-002
+check: tlc
+digest: 8bbaf674eb65b34b41c38808d65d79ca02ec8a8a28d1ae01d6cc4d8787d24864
+author: the agent that built this system
+reader: independent reader agent
+verdict: faithful
+notes: Each of the 16 pairs occurs once, and each expected answer equals p + q > 4. The bounds match the
+  settings. Whether the model and the theorem were written apart cannot be checked from the files.

@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "0bceb907b1b330a77a57283d",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "82dc243cbe586cd7dd66c481b40094480cca238f8b2133ab665aa318096661a2",
+  "Paxos/Needed.lean": "fad748c72670bbac21ed65d6a8447cfde14886aecb5491b235a06ee67620702b",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "c55d6229eede72b453719a4d6cc0fb5ae8cdd9a7ed0c2e5959cfc5429fac485e",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Paxos/Needed.lean",
+   "id": "canChoose",
+   "kernel": true,
+   "proved": true,
+   "statement": "Paxos.CanChoose",
+   "type": "Paxos.CanChoose",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910402.77,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:canChoose",
+ "wall_ms": 15498
+}

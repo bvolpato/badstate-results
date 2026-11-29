@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "dce66b4c0e39e5c55fce1e86",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "48b27069b9ff9c973fd71dc3e2005e9ceed9b239aa1d75073e8f561d67c50037",
+  "Raft/Cut.lean": "757446d6bf98ae94d21fc14f4f8e95c5380d74a75b57f0b57279b7c59731f393",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "520fe197cc5468e1f3d88fe2c7fbafb1b4e2809cc4f8dc8f08648d8379521f64",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Cut.lean",
+   "id": "cut",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsCut",
+   "type": "Raft.KeepsCut",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.54,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:cut",
+ "wall_ms": 11309
+}

@@ -1,0 +1,36 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "7c93dbdca747557a7eec632b",
+ "check": "tlc",
+ "claim": "RF-002",
+ "engine": "tlc",
+ "host": "w3",
+ "inputs": {
+  "Raft.cfg": "6aac1863a3366cd66ca57405e5d1a96d637e40351b19d78674997d40eb9f8e06",
+  "Raft.tla": "7dac651a8a024ee5780916570c72483974f170e6964f3b4f0f38a4aa551965aa"
+ },
+ "job_id": "35247baf540e18e32951dd32861de1c6d0c39125adc60ed48ef8695b877e8a5a",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 28,
+   "distinct": 18250296,
+   "states": 91497286
+  },
+  "strength": "bounded",
+  "summary": "TLC explored all 18250296 states in the bounds.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "4a55a1023052",
+ "sandbox": "sandbox",
+ "started": 1795910400.98,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "main",
+ "wall_ms": 567180
+}

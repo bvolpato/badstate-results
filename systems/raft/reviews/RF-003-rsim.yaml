@@ -1,0 +1,10 @@
+claim: RF-003
+check: rsim
+digest: 02d120b6d21925d3d9d3203a35b6d6aa5b959c0a4d5a66532d9adf0ef5896127
+author: the agent that built this system
+reader: second reader agent
+verdict: faithful
+notes: A leader is now recorded before and after its writes, and a node becomes a leader only while it
+  handles a message, so no leader of a run is missed. Forget-vote now fails at run 289, and 3 controls
+  fail with two leaders and 1 with a node that stops itself, as the explanation says. This reader reported
+  the missing record, and the author wrote the code.

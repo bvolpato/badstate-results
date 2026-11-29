@@ -1,0 +1,44 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "6306a0ed23631634689008f0",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "95f03eb7ee8f238d6bfe1804c5b81293cc4ca924fa577d6a506a1ce035ec9e76",
+  "BadstateFinal.lean": "30e5d732e38362ac71883dcdfaa85ab1a22c154a1c3b5014f3be8fba328f41b1",
+  "Paxos/Controls.lean": "471729596536adb0de22f327c9f39a4c6b93416a5f645c7f0417e6122add5f0c",
+  "Paxos/Enough.lean": "adedf62cefa829254db28904b979657d8ae4e1a61cc9551856873deabe040f9d",
+  "Paxos/Needed.lean": "fad748c72670bbac21ed65d6a8447cfde14886aecb5491b235a06ee67620702b",
+  "Paxos/Sizes.lean": "416b675c5a59423a3069a4453642c377c9d4f31f1e35caac3ec7d0ab44002436",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "1f84eca69b582bf686af4abf951146476dcc4137a3f2ca0148c703548d17c18d",
+ "max_rss_mb": 1285,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 6
+  },
+  "strength": "proved",
+  "summary": "Lean proved 5 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 14801
+}

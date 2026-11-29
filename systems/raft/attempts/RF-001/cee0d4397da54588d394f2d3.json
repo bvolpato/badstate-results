@@ -1,0 +1,53 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "cee0d4397da54588d394f2d3",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "6809e9a1ce29053cf93aab34f6c1c3ffd738219fc265d42f4d8135f0a3c2b278",
+  "Raft/Controls.lean": "509430d01ef560e2ce76e5aab0aa7b62937b4df387fb2757fdbd01545e6d7a41",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "fcb5e30759c1b336dac1c6994419cfadb274611071baa661698e14df73e74d97",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Controls.lean",
+   "id": "canCommit",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.CanCommit",
+   "type": "Raft.CanCommit",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910403.61,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:canCommit",
+ "wall_ms": 10685
+}

@@ -1,0 +1,51 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "169f5c876f5e2f1743579d8a",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "4c50d61c42dc7d3d14f36fe7f724619b5dab7c56b878a8f0f36fdf9cc35729f3",
+  "Paxos/Needed.lean": "fad748c72670bbac21ed65d6a8447cfde14886aecb5491b235a06ee67620702b",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "be00b4629e21103504bbb919bedc43361d3332ce7a17d528d9dc02af218d8f0d",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [],
+   "control": false,
+   "error": "",
+   "file": "proofs/Paxos/Needed.lean",
+   "id": "exact",
+   "kernel": true,
+   "proved": true,
+   "statement": "Paxos.Exact",
+   "type": "Paxos.MeetingIsEnough → Paxos.MeetingIsNeeded → Paxos.Exact",
+   "uses": [
+    "meetingIsEnough",
+    "meetingIsNeeded"
+   ]
+  },
+  "stats": {
+   "axioms": [],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910402.87,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:exact",
+ "wall_ms": 14849
+}

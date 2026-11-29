@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "bbceb93cc9ad2daed404ce7d",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w3",
+ "inputs": {
+  "BadstateAudit.lean": "04d32ca63c2685af53a690599dcf257fe7e7d8e68a1c9cd1f8f4bab22eea7bde",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Propose.lean": "d7de2832bb55cbce5cf4a5395dc1483577cede93dec05ef807730daa397eec0e",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "16f68d4c89678deaf0c3c5e637f781eac0f83c8d20706a61a98e9127aa9abae1",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Propose.lean",
+   "id": "propose",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsPropose",
+   "type": "Raft.KeepsPropose",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910400.93,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:propose",
+ "wall_ms": 8849
+}

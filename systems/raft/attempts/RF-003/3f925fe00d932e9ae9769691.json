@@ -1,0 +1,377 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "3f925fe00d932e9ae9769691",
+ "check": "rsim",
+ "claim": "RF-003",
+ "engine": "cargo",
+ "host": "w6",
+ "inputs": {
+  "src/Cargo.lock": "8e62e21edbae663af1c9809e3bb400fbffddb8a79fc7e19d62db52e37c4b34a1",
+  "src/Cargo.toml": "b9e53b07e634937198cb136e3b359d1029d1936f2e3ade4855887eb945efaa4a",
+  "src/raft-proto/Cargo.toml": "2d8462051cc601f719fa0a7ce3a04c7964e60dd678d6a8d2020c95ad1495ddfc",
+  "src/raft-proto/src/confchange.rs": "b49e9480f71eb0f3947a7070604325c3dce3ed29091a6c425f84d42327c1a3d7",
+  "src/raft-proto/src/confstate.rs": "2a245de0ce995ad55c60002acc56b86d09a8ec2cc1c7acdebd1d395ddc3f30f6",
+  "src/raft-proto/src/lib.rs": "2f9cabe13eb4b382b6ddaf0669ad62060ac7a5d17ab2a77a5bb73187fd859217",
+  "src/raft-proto/src/protos/eraftpb.rs": "e304c57de1767b77241e1e880c3cccbefc3cdc71df96d22f2519012f268ae36b",
+  "src/raft-proto/src/protos/mod.rs": "7cda43dea9a215159360b2eb338d488e911a677833a6dc4025074d1dbf12e225",
+  "src/raft-proto/src/protos/wrapper_eraftpb.rs": "8f09ba45b86cf26ea195af1f231ae32da97784c7c823d85294d986383c29c100",
+  "src/src/main.rs": "d0a2a12ad02f7ea35369cc86bc15f353855d2cc6ebd397cecb6c5fe1995852a7"
+ },
+ "job_id": "8a1ff5643843b59f5e1f216e50e0bd07470cbfdb736467a3f417cc49e084dcb2",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "counterexample": {
+   "fault": "a node stopped itself: to_commit 3 is out of range [last_index 2], raft_id: 2",
+   "run": 0,
+   "step": 157
+  },
+  "detail": "",
+  "stats": {
+   "cases": 1,
+   "seed": 1
+  },
+  "strength": "sampled",
+  "summary": "Run 0 broke a promise after 157 steps: a node stopped itself: to_commit 3 is out of range [last_index 2], raft_id: 2.",
+  "trace": {
+   "actors": [
+    "node 3",
+    "node 2",
+    "node 1"
+   ],
+   "steps": [
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 1,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 2,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 2",
+     "changed": [],
+     "index": 3,
+     "state": {},
+     "text": "Node 2 applies entry 1 of term 1."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 2",
+     "changed": [],
+     "index": 4,
+     "state": {},
+     "text": "Node 2 applies entry 2 of term 1."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 5,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 6,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 1",
+     "changed": [],
+     "index": 7,
+     "state": {},
+     "text": "Node 1 applies entry 3 of term 2."
+    },
+    {
+     "action": "Propose",
+     "actor": "node 3",
+     "changed": [],
+     "index": 8,
+     "state": {},
+     "text": "The leader 3 adds an entry."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 9,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 10,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 11,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 12,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 13,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 3",
+     "changed": [],
+     "index": 14,
+     "state": {},
+     "text": "Node 3 applies entry 4 of term 2."
+    },
+    {
+     "action": "Propose",
+     "actor": "node 3",
+     "changed": [],
+     "index": 15,
+     "state": {},
+     "text": "The leader 3 adds an entry."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 16,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 17,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 1",
+     "changed": [],
+     "index": 18,
+     "state": {},
+     "text": "Node 1 applies entry 4 of term 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 19,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 3",
+     "changed": [],
+     "index": 20,
+     "state": {},
+     "text": "Node 3 applies entry 5 of term 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 21,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 22,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 1",
+     "changed": [],
+     "index": 23,
+     "state": {},
+     "text": "Node 1 applies entry 5 of term 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 24,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 25,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Propose",
+     "actor": "node 3",
+     "changed": [],
+     "index": 26,
+     "state": {},
+     "text": "The leader 3 adds an entry."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 27,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 28,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 29,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Propose",
+     "actor": "node 3",
+     "changed": [],
+     "index": 30,
+     "state": {},
+     "text": "The leader 3 adds an entry."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 31,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 32,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 33,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 2."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 1",
+     "changed": [],
+     "index": 34,
+     "state": {},
+     "text": "Node 1 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Stop",
+     "actor": "node 1",
+     "changed": [],
+     "index": 35,
+     "state": {},
+     "text": "Node 1 stops before its write to disk."
+    },
+    {
+     "action": "Restart",
+     "actor": "node 1",
+     "changed": [],
+     "index": 36,
+     "state": {},
+     "text": "Node 1 restarts. It keeps what is on its disk."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 2",
+     "changed": [],
+     "index": 37,
+     "state": {},
+     "text": "Node 2 gets MsgAppend of term 2 from node 3."
+    },
+    {
+     "action": "Deliver",
+     "actor": "node 3",
+     "changed": [],
+     "index": 38,
+     "state": {},
+     "text": "Node 3 gets MsgAppendResponse of term 2 from node 1."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 3",
+     "changed": [],
+     "index": 39,
+     "state": {},
+     "text": "Node 3 applies entry 6 of term 2."
+    },
+    {
+     "action": "Apply",
+     "actor": "node 3",
+     "changed": [],
+     "index": 40,
+     "state": {},
+     "text": "Node 3 applies entry 7 of term 2."
+    }
+   ],
+   "violated": "a node keeps running"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "1f970af5a31b",
+ "sandbox": "sandbox",
+ "started": 1795910410.15,
+ "tools": {
+  "rust": "1.99.1"
+ },
+ "variant": "control:send-first",
+ "wall_ms": 11656
+}

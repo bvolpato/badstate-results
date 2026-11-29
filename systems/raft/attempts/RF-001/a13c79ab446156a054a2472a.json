@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "a13c79ab446156a054a2472a",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "f6278fb253d445d601e5b77583fc24701f884aee4c96711389139e62538008c8",
+  "Raft/Accept.lean": "4a27306d2d7536e9da79554989950bf01c5061878c30a91483bffdfadcf443d2",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "5451d50102f24bf9180310962a10e51bfbb34854b938d3ff93f10438a51e5db3",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Accept.lean",
+   "id": "accept",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsAccept",
+   "type": "Raft.KeepsAccept",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.43,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:accept",
+ "wall_ms": 14379
+}

@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "9ae9848bba8f495ae7af98d6",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w5",
+ "inputs": {
+  "BadstateAudit.lean": "b5071e0b45fd3138e696c961543fad170cfadfccab0b2c4453c888dc22119fde",
+  "Raft/Early.lean": "43f4844b8b616ef0e1133d82b263223890a879db9274a6a7f93316d354b57bfb",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "10aca606f9c0bd6bf14c0a0a7c2f4b03dad8da510ebcb07ce06c1805bd808924",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Early.lean",
+   "id": "early",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsEarly",
+   "type": "Raft.KeepsEarly",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.06,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:early",
+ "wall_ms": 8612
+}

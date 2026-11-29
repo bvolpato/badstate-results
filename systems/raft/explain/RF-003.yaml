@@ -1,0 +1,22 @@
+claim: RF-003
+author: the agent that built this system
+summary:
+- text: The harness drives the released crate with a network that loses, repeats, and delays messages,
+    and with restarts that keep only the disk.
+  refs:
+  - check:rsim
+- text: No run broke a promise.
+  refs:
+  - check:rsim
+- text: Four controls break one rule each, and the harness sees all of them. One of them makes the crate
+    stop itself, which is a fault too.
+  refs:
+  - cell:rsim/control:forget-vote
+  - cell:rsim/control:forget-term
+  - cell:rsim/control:send-first
+  - cell:rsim/control:old-terms
+next:
+- text: Random runs are samples. A log of the crate could be compared with the model of RF-002, so that
+    the model counts as validated.
+  refs:
+  - claim:RF-002

@@ -1,0 +1,24 @@
+claim: RF-002
+author: the agent that built this system
+summary:
+- text: The model has the steps of the proof of RF-001 for three servers, with whole writes.
+  refs:
+  - check:tlc
+  - claim:RF-001
+- text: Each control removes one rule, and TLC finds a run in which two servers apply different entries.
+  refs:
+  - check:tlc
+- text: Three rules are easy to miss. A follower must acknowledge only what it compared, must commit only
+    what it compared, and must not cut a log that does not differ.
+  refs:
+  - cell:tlc/control:ack-all
+  - cell:tlc/control:commit-all
+  - cell:tlc/control:cut-always
+- text: Term, vote, and log must survive a restart. Forgetting any one of them is enough.
+  refs:
+  - cell:tlc/control:vote-lost
+  - cell:tlc/control:term-lost
+  - cell:tlc/control:log-lost
+next:
+- text: The list has the rules that we thought of. A rule that nobody thought of is not in it.
+  refs: []

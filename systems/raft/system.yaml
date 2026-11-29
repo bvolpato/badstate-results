@@ -1,0 +1,82 @@
+slug: raft
+title: Raft
+kind: protocol
+summary: Servers elect a leader, and the leader copies its log to them. Messages can be lost, repeated,
+  and delayed, and servers restart. Two servers must never apply different entries at one place.
+source:
+  type: git
+  repo: https://github.com/tikv/raft-rs
+  commit: 10c6e9db6792b85c81784e44fc278f895d5f0ab0
+atlas:
+  components:
+  - id: follower
+    title: Follower
+    kind: role
+    summary: Accepts entries that fit to its log, and votes once per term.
+  - id: candidate
+    title: Candidate
+    kind: role
+    summary: Asks for votes in a new term.
+  - id: leader
+    title: Leader
+    kind: role
+    summary: Copies its log, counts acknowledgements, and commits.
+  - id: disk
+    title: Disk
+    kind: storage
+    summary: Term, vote, and log. They survive a restart, and a commit number can.
+  - id: app
+    title: Application
+    kind: process
+    summary: Gets committed entries in order.
+  edges:
+  - from: candidate
+    to: follower
+    label: asks for a vote
+  - from: follower
+    to: candidate
+    label: vote
+  - from: leader
+    to: follower
+    label: entries, commit number
+  - from: follower
+    to: leader
+    label: how far the logs agree
+  - from: follower
+    to: disk
+    label: before each answer
+  - from: leader
+    to: app
+    label: committed entries
+  state:
+  - id: term
+    owner: disk
+    title: term
+    durable: true
+  - id: vote
+    owner: disk
+    title: vote of the term
+    durable: true
+  - id: log
+    owner: disk
+    title: log
+    durable: true
+  - id: commit
+    owner: leader
+    title: commit number
+  actions:
+  - id: Vote
+    component: follower
+    title: Vote for a log that is up to date, once per term
+  - id: Accept
+    component: follower
+    title: Compare the entry before, and cut only what differs
+  - id: Advance
+    component: leader
+    title: Commit an entry of the own term that a quorum has
+  faults:
+  - A message is lost, comes twice, or comes after a newer one.
+  - A server restarts and keeps only its disk.
+  - A server stops between a message and a write.
+  - Two servers think that they lead.
+labs: []

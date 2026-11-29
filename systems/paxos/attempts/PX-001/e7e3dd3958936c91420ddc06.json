@@ -1,0 +1,58 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "e7e3dd3958936c91420ddc06",
+ "check": "lean",
+ "claim": "PX-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "2d66fcc97d41f9a3d95da286fc06b1ea8cc5e7e99ccf19ddf5e0324074d9b17f",
+  "Paxos/Sizes.lean": "416b675c5a59423a3069a4453642c377c9d4f31f1e35caac3ec7d0ab44002436",
+  "Paxos/Spec.lean": "222ae06b896ae88b49a0dd6bc56adc656a35d74c0fd7647d79cdc5b3455a76ed",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "dc2eb0dadc7e79fad10fedff760d8ee04c689d58a21d01701fb3e0ec84da6daf",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Paxos/Sizes.lean",
+   "id": "sizes",
+   "kernel": true,
+   "proved": true,
+   "statement": "Paxos.Sizes",
+   "type": "Paxos.Exact → Paxos.Sizes",
+   "uses": [
+    "exact"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910402.98,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:sizes",
+ "wall_ms": 16043
+}

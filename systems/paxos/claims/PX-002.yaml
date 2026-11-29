@@ -1,0 +1,47 @@
+id: PX-002
+title: The model checker agrees with the theorem about sizes
+statement: >-
+  With four acceptors, Paxos with quorums of p acceptors to ask and q to tell is safe in the checked bounds exactly
+  if p + q > 4. All 16 pairs are checked.
+kind: equivalence
+origin: hypothesis
+why: >-
+  The theorem of PX-001 and this model were written apart. They must agree on every pair, or one of them does not
+  say what we think.
+depends_on: [PX-001]
+checks:
+  - id: tlc
+    title: All 16 pairs of sizes
+    engine: tlc
+    subject: model
+    bounds: 4 acceptors, 2 values, 2 ballots, and no restart.
+    assumptions:
+      - A ballot has one proposer.
+    config:
+      module: models/Paxos.tla
+      constants: {Acceptors: [a1, a2, a3, a4], Values: [x, y], MaxBallot: 2, MaxRestarts: 0, QAsk: 2, QTell: 3, promise_on: disk, ballot_on: disk, value_on: disk, proposer_on: disk}
+      invariants: [Agreement]
+      view: View
+      wall_s: 1200
+    controls:
+      - {id: q1-1, title: "Ask 1, tell 1 of 4", set: {constants: {QAsk: 1, QTell: 1}}}
+      - {id: q1-2, title: "Ask 1, tell 2 of 4", set: {constants: {QAsk: 1, QTell: 2}}}
+      - {id: q1-3, title: "Ask 1, tell 3 of 4", set: {constants: {QAsk: 1, QTell: 3}}}
+      - {id: q2-1, title: "Ask 2, tell 1 of 4", set: {constants: {QAsk: 2, QTell: 1}}}
+      - {id: q2-2, title: "Ask 2, tell 2 of 4", set: {constants: {QAsk: 2, QTell: 2}}}
+      - {id: q3-1, title: "Ask 3, tell 1 of 4", set: {constants: {QAsk: 3, QTell: 1}}}
+      - {id: q1-4, title: "Ask 1, tell 4 of 4", expect: holds, set: {constants: {QAsk: 1, QTell: 4}}}
+      - {id: q2-4, title: "Ask 2, tell 4 of 4", expect: holds, set: {constants: {QAsk: 2, QTell: 4}}}
+      - {id: q3-2, title: "Ask 3, tell 2 of 4", expect: holds, set: {constants: {QAsk: 3, QTell: 2}}}
+      - {id: q3-3, title: "Ask 3, tell 3 of 4", expect: holds, set: {constants: {QAsk: 3, QTell: 3}}}
+      - {id: q3-4, title: "Ask 3, tell 4 of 4", expect: holds, set: {constants: {QAsk: 3, QTell: 4}}}
+      - {id: q4-1, title: "Ask 4, tell 1 of 4", expect: holds, set: {constants: {QAsk: 4, QTell: 1}}}
+      - {id: q4-2, title: "Ask 4, tell 2 of 4", expect: holds, set: {constants: {QAsk: 4, QTell: 2}}}
+      - {id: q4-3, title: "Ask 4, tell 3 of 4", expect: holds, set: {constants: {QAsk: 4, QTell: 3}}}
+      - {id: q4-4, title: "Ask 4, tell 4 of 4", expect: holds, set: {constants: {QAsk: 4, QTell: 4}}}
+    narrate:
+      Answer: "Acceptor {act.actor} answers ballot {act.b}. Its last vote is for {act.v}."
+      Propose: "The proposer of ballot {act.b} proposes {act.v}."
+      Accept: "Acceptor {act.actor} votes for {act.v} in ballot {act.b}."
+      Restart: "Acceptor {act.actor} restarts."
+      RestartProposer: "The proposer of ballot {act.b} restarts."

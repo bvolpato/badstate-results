@@ -1,0 +1,39 @@
+id: PX-003
+title: Paxos must write four things to disk
+statement: >-
+  If an acceptor keeps its promise, the ballot of its last vote, and the value of its last vote on disk, and a
+  proposer keeps that it used a ballot, Paxos chooses at most one value. If any one of the four is only in memory, one
+  restart is enough to choose two values.
+kind: invariant
+origin: hypothesis
+why: >-
+  Each write to disk costs time, so people try to leave one out. All 16 choices are checked. The fourth write belongs
+  to the proposer and is easy to miss.
+depends_on: [PX-001]
+checks:
+  - id: tlc
+    title: All 16 choices of disk and memory
+    engine: tlc
+    subject: model
+    bounds: 3 acceptors, majorities, 2 values, 3 ballots, and 1 restart.
+    assumptions:
+      - A ballot belongs to one proposer. A proposer that forgets a ballot can use it again.
+      - What is in memory is gone after a restart, and what is on disk is not.
+    config:
+      module: models/Paxos.tla
+      constants: {Acceptors: [a1, a2, a3], Values: [x, y], MaxBallot: 3, MaxRestarts: 1, QAsk: 2, QTell: 2}
+      invariants: [Agreement]
+      view: View
+      wall_s: 1800
+    matrix:
+      promise_on: [memory, disk]
+      ballot_on: [memory, disk]
+      value_on: [memory, disk]
+      proposer_on: [memory, disk]
+    safe_when: {promise_on: disk, ballot_on: disk, value_on: disk, proposer_on: disk}
+    narrate:
+      Answer: "Acceptor {act.actor} answers ballot {act.b}. Its last vote is for {act.v}."
+      Propose: "The proposer of ballot {act.b} proposes {act.v}."
+      Accept: "Acceptor {act.actor} votes for {act.v} in ballot {act.b}."
+      Restart: "Acceptor {act.actor} restarts."
+      RestartProposer: "The proposer of ballot {act.b} restarts."

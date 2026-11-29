@@ -1,0 +1,53 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "11d6584b9dfe5440e6a652be",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "5ba58e1453165a999bf045953c8fabf0abe49a1b44f53657a4dd3a8e6b0642cd",
+  "Raft/Easy.lean": "96d952defbf1dbdbf3440e7c82d7225da5620e2d43cb8a689cf4b8767c053479",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "9441f09bba595daad12bf1e199797cfcbb13513aaa1c342704a47b0a3a0366fd",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Easy.lean",
+   "id": "advance",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsAdvance",
+   "type": "Raft.KeepsAdvance",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.3,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:advance",
+ "wall_ms": 9711
+}

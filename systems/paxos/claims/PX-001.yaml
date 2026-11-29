@@ -1,0 +1,32 @@
+id: PX-001
+title: The quorums that Paxos needs, exactly
+statement: >-
+  Let each ballot have its own quorums, with at least one to ask and one to tell, and none of the second kind
+  empty. Paxos never chooses two values if and only if each quorum that asks in a ballot shares an acceptor with
+  each quorum that tells in a lower ballot. For n acceptors with quorums of p to ask and q to tell, that means p + q > n.
+kind: equivalence
+origin: hypothesis
+why: >-
+  Majorities are enough, but they are not needed. Flexible Paxos and Relaxed Paxos weaken them. This says
+  that nothing weaker works: any other quorums have a run that chooses two values.
+checks:
+  - id: lean
+    title: Lean proof in both directions
+    engine: lean
+    subject: model
+    bounds: None. The proof covers every set of acceptors, every quorum system, and every schedule. There are at least two values.
+    assumptions:
+      - A promise and a vote are on disk before an acceptor answers.
+      - A ballot has one proposer, which proposes at most one value.
+      - Quorums are finite. The proof is about safety. It does not say that a value is chosen in every run.
+    config:
+      root: proofs
+      spec: proofs/Paxos/Spec.lean
+      wall_s: 900
+      obligations:
+        - {id: meetingIsEnough, statement: Paxos.MeetingIsEnough, file: proofs/Paxos/Enough.lean, theorem: Paxos.meetingIsEnough}
+        - {id: meetingIsNeeded, statement: Paxos.MeetingIsNeeded, file: proofs/Paxos/Needed.lean, theorem: Paxos.meetingIsNeeded}
+        - {id: canChoose, statement: Paxos.CanChoose, file: proofs/Paxos/Needed.lean, theorem: Paxos.canChoose}
+        - {id: exact, statement: Paxos.Exact, uses: [meetingIsEnough, meetingIsNeeded], file: proofs/Paxos/Needed.lean, theorem: Paxos.exact_}
+        - {id: sizes, statement: Paxos.Sizes, uses: [exact], file: proofs/Paxos/Sizes.lean, theorem: Paxos.sizes}
+        - {id: highestIsNeeded, statement: Paxos.HighestIsNeeded, file: proofs/Paxos/Controls.lean, theorem: Paxos.highestIsNeeded, control: true}

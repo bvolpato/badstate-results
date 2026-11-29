@@ -9,10 +9,11 @@
 
 What [badstate](https://github.com/bvolpato/badstate) found: proofs, exact results, and counterexamples in algorithms, concurrent code, and distributed systems. The [website](https://bvolpato.github.io/badstate/results/) shows each claim with its traces and proofs.
 
-## Latest of 3
+## Latest of 4
 
 | Date | Result | Kind | What it says |
 | --- | --- | --- | --- |
+| 2026-11-29 | [The quorums that Paxos needs, exactly](results/2026-11/the-quorums-that-paxos-needs-exactly/README.md) | proof | A Lean proof in both directions: Paxos is safe if and only if each quorum that asks in a ballot shares an acceptor with each quorum that tells in a lower ballot. For sizes, that is p + q > n. No weaker quorums work. |
 | 2026-11-28 | [badstate finds seven faults in badstate](results/2026-11/badstate-finds-seven-faults-in-badstate/README.md) | self-check | A TLA+ model of the job protocol, and an independent reader of that model, found seven faults in the first versions of the controller and the worker. |
 | 2026-11-28 | [Binary search and merge sort, proved and explained](results/2026-11/binary-search-and-merge-sort-proved-and-explained/README.md) | proof | Lean proofs for every array and every list, split into statements that machines check in any order, next to the 32-bit fault that stayed in the Java library for about nine years. |
 | 2026-11-28 | [Exactly four orderings for a lock-free queue](results/2026-11/exactly-four-orderings-for-a-lock-free-queue/README.md) | exact-result | All 64 choices of memory orderings for a queue with one producer and one consumer, checked by a weak-memory model and by the Rust code. Four are safe, and the weakest of them is unique. |

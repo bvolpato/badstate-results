@@ -1,0 +1,9 @@
+claim: PX-003
+check: tlc
+digest: 7c63a8fdb3852a32e2568b39459221e064a141cd685ee18f501e667e8a033806
+author: the agent that built this system
+reader: independent reader agent
+verdict: faithful
+notes: All 16 choices are run with one restart in total, and the runs with one thing in memory fail for
+  that reason. They also fail if the promise comes back from the last vote, and if an acceptor votes once
+  per ballot.

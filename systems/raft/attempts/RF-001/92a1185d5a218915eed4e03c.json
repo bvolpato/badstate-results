@@ -1,0 +1,59 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "92a1185d5a218915eed4e03c",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w3",
+ "inputs": {
+  "BadstateAudit.lean": "e099ff987ee6fd44b98fc976b440073448fcb8210ffa04b4d14d314328b62dbc",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Safety.lean": "a251905119c2a680166a6e04263aa051a2203f2ea020b02a08e1090a54f9d766",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "c3454cadbfd933dd05c1a8cdfdc810da566d6441f3af4b45dea175c13c3bccf5",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Safety.lean",
+   "id": "stateMachineSafety",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.StateMachineSafety",
+   "type": "Raft.Invariant → Raft.StateMachineSafety",
+   "uses": [
+    "invariant"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910404.33,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:stateMachineSafety",
+ "wall_ms": 9864
+}

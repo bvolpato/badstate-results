@@ -1,0 +1,68 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "b8dbfa9321e3e1529b5a3aa6",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "556df5cb0cd14a77a9ce0f38b9b91e327b9ca5b295151fc0becd5a3b46327927",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Invariant.lean": "3b269e051240c1809f41e8aa7247bf30c37c47c14011e83d7512f5c8693de7ab",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "3e949995c3e558947b6977516a060ff5c8b3054635a1c1eb1c42f15a5119f001",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Invariant.lean",
+   "id": "invariant",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.Invariant",
+   "type": "Raft.KeepsTimeout →\n  Raft.KeepsVote →\n    Raft.KeepsWin →\n      Raft.KeepsPropose →\n        Raft.KeepsSend →\n          Raft.KeepsAccept →\n            Raft.KeepsCut →\n              Raft.KeepsEarly →\n                Raft.KeepsSelf → Raft.KeepsAdvance → Raft.KeepsNewTerm → Raft.KeepsRestart → Raft.Invariant",
+   "uses": [
+    "timeout",
+    "vote",
+    "win",
+    "propose",
+    "send",
+    "accept",
+    "cut",
+    "early",
+    "self",
+    "advance",
+    "newTerm",
+    "restart"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.64,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:invariant",
+ "wall_ms": 9564
+}

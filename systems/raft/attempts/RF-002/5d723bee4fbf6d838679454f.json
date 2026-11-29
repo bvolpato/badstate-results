@@ -1,0 +1,1258 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "5d723bee4fbf6d838679454f",
+ "check": "tlc",
+ "claim": "RF-002",
+ "engine": "tlc",
+ "host": "w6",
+ "inputs": {
+  "Raft.cfg": "46ffad4a40bca26cbe9f0256893533ba1b6aa5c665d36db4f7f537504b022023",
+  "Raft.tla": "7dac651a8a024ee5780916570c72483974f170e6964f3b4f0f38a4aa551965aa"
+ },
+ "job_id": "bb5c2a26b6bd150480d03b9da2289f5a26dba60b5acc3308fc843ab30af825ea",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 14,
+   "distinct": 345482,
+   "states": 984703
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks Agreement after 13 steps.",
+  "trace": {
+   "actors": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "acks": [],
+      "asks": [],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [],
+      "log": {
+       "s1": [],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "follower",
+       "s2": "follower",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "voted": {
+       "s1": "nobody",
+       "s2": "nobody",
+       "s3": "nobody"
+      }
+     },
+     "text": ""
+    },
+    {
+     "action": "Timeout",
+     "actor": "s1",
+     "changed": [
+      "grants",
+      "asks",
+      "voted",
+      "term",
+      "role"
+     ],
+     "index": 2,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       }
+      ],
+      "log": {
+       "s1": [],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "candidate",
+       "s2": "follower",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 1,
+       "s2": 0,
+       "s3": 0
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "nobody",
+       "s3": "nobody"
+      }
+     },
+     "text": "Server s1 starts an election in term 1."
+    },
+    {
+     "action": "Timeout",
+     "actor": "s2",
+     "changed": [
+      "grants",
+      "asks",
+      "voted",
+      "term",
+      "role"
+     ],
+     "index": 3,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "candidate",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 0
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "nobody"
+      }
+     },
+     "text": "Server s2 starts an election in term 1."
+    },
+    {
+     "action": "Vote",
+     "actor": "s3",
+     "changed": [
+      "grants",
+      "voted",
+      "term"
+     ],
+     "index": 4,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "candidate",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s1"
+      }
+     },
+     "text": "Server s3 votes for s1 in term 1."
+    },
+    {
+     "action": "Win",
+     "actor": "s1",
+     "changed": [
+      "role"
+     ],
+     "index": 5,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "leader",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s1"
+      }
+     },
+     "text": "Server s1 leads term 1."
+    },
+    {
+     "action": "Propose",
+     "actor": "s1",
+     "changed": [
+      "log"
+     ],
+     "index": 6,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "leader",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s1"
+      }
+     },
+     "text": "The leader s1 of term 1 adds entry 1."
+    },
+    {
+     "action": "Send",
+     "actor": "s1",
+     "changed": [
+      "sent"
+     ],
+     "index": 7,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 0,
+      "role": {
+       "s1": "leader",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s1"
+      }
+     },
+     "text": "The leader s1 of term 1 sends its log up to entry 1."
+    },
+    {
+     "action": "Restart",
+     "actor": "s3",
+     "changed": [
+      "voted",
+      "restarts"
+     ],
+     "index": 8,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "nobody"
+      }
+     },
+     "text": "Server s3 restarts."
+    },
+    {
+     "action": "Vote",
+     "actor": "s3",
+     "changed": [
+      "grants",
+      "voted"
+     ],
+     "index": 9,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "candidate",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "Server s3 votes for s2 in term 1."
+    },
+    {
+     "action": "Win",
+     "actor": "s2",
+     "changed": [
+      "role"
+     ],
+     "index": 10,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [],
+       "s3": []
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "leader",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "Server s2 leads term 1."
+    },
+    {
+     "action": "Propose",
+     "actor": "s2",
+     "changed": [
+      "log"
+     ],
+     "index": 11,
+     "state": {
+      "acks": [],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [
+        {
+         "by": "s2",
+         "t": 1
+        }
+       ],
+       "s3": []
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "leader",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "The leader s2 of term 1 adds entry 1."
+    },
+    {
+     "action": "Accept",
+     "actor": "s3",
+     "changed": [
+      "log",
+      "acks"
+     ],
+     "index": 12,
+     "state": {
+      "acks": [
+       {
+        "n": 1,
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 0,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [
+        {
+         "by": "s2",
+         "t": 1
+        }
+       ],
+       "s3": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ]
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "leader",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "Server s3 accepts entries up to 1 from the leader of term 1."
+    },
+    {
+     "action": "Advance",
+     "actor": "s1",
+     "changed": [
+      "done",
+      "commit"
+     ],
+     "index": 13,
+     "state": {
+      "acks": [
+       {
+        "n": 1,
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 1,
+       "s2": 0,
+       "s3": 0
+      },
+      "done": [
+       [
+        1,
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ]
+      ],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [
+        {
+         "by": "s2",
+         "t": 1
+        }
+       ],
+       "s3": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ]
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "leader",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "The leader s1 of term 1 commits 1 entries."
+    },
+    {
+     "action": "Advance",
+     "actor": "s2",
+     "changed": [
+      "done",
+      "commit"
+     ],
+     "index": 14,
+     "state": {
+      "acks": [
+       {
+        "n": 1,
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "asks": [
+       {
+        "c": "s1",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       },
+       {
+        "c": "s2",
+        "i": 0,
+        "k": 0,
+        "t": 1
+       }
+      ],
+      "commit": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 0
+      },
+      "done": [
+       [
+        1,
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       [
+        1,
+        {
+         "by": "s2",
+         "t": 1
+        }
+       ]
+      ],
+      "grants": [
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s1"
+       },
+       {
+        "c": "s1",
+        "t": 1,
+        "v": "s3"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s2"
+       },
+       {
+        "c": "s2",
+        "t": 1,
+        "v": "s3"
+       }
+      ],
+      "log": {
+       "s1": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ],
+       "s2": [
+        {
+         "by": "s2",
+         "t": 1
+        }
+       ],
+       "s3": [
+        {
+         "by": "s1",
+         "t": 1
+        }
+       ]
+      },
+      "restarts": 1,
+      "role": {
+       "s1": "leader",
+       "s2": "leader",
+       "s3": "follower"
+      },
+      "sent": [
+       {
+        "c": 0,
+        "es": [
+         {
+          "by": "s1",
+          "t": 1
+         }
+        ],
+        "k": 0,
+        "p": 0,
+        "t": 1
+       }
+      ],
+      "term": {
+       "s1": 1,
+       "s2": 1,
+       "s3": 1
+      },
+      "voted": {
+       "s1": "s1",
+       "s2": "s2",
+       "s3": "s2"
+      }
+     },
+     "text": "The leader s2 of term 1 commits 1 entries."
+    }
+   ],
+   "violated": "Agreement"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "4a55a1023052",
+ "sandbox": "sandbox",
+ "started": 1795910400.27,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:vote-lost",
+ "wall_ms": 27496
+}

@@ -1,0 +1,21 @@
+claim: RF-001
+check: lean
+digest: 59f90e04a80dc92621120e573d605de4fd1a01a4daf7b498b55c8a37f5532af4
+author: the agent that built this system
+reader: fourth reader agent
+verdict: faithful
+notes: 'I compiled all files. The main theorem follows from the steps without a hypothesis, with the three
+  usual axioms only. It compares any state of a run with any later one, for each two servers, and it also
+  says that each committed place is in the log. The only condition is the meeting of the quorums, as in
+  the sentence. Families of storage quorums that do not meet exist under it. I looked for a real follower,
+  leader, or disk that the steps do not allow, within the assumptions: several messages in memory before
+  one write, the term before or after the entries, a vote on disk whose answer was not sent, a commit
+  number on disk before the last entries of the same message, stops in a cut, and a leader that steps
+  down. Each one is a run of the steps, or allows less than the model. The comment says that a real follower
+  keeps its own entries before the first different term, and that they equal the new ones. LogMatching
+  alone does not say this about a message, and no obligation does. I proved it from the invariant in my
+  own scratch file, so the step is right. Both controls run as their comments say, with values 5 and 7,
+  and 5 and 9. Remarks: the statement MeetingIsNeeded does not say that the two servers lead one term,
+  and its quorums break both halves of the condition, so no control is about one half alone. CanCommit
+  has one term and no restart. Some real followers answer an old message with their own committed place.
+  This is not a step of the model, and no assumption names it. Raft as it is published does not do this.'

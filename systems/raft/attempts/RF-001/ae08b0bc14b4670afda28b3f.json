@@ -1,0 +1,55 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "ae08b0bc14b4670afda28b3f",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w5",
+ "inputs": {
+  "BadstateAudit.lean": "0c8b872be5639fec032648fa7565560e68f4516131ce98dd6c8f931dacdc4a47",
+  "Raft/Controls.lean": "509430d01ef560e2ce76e5aab0aa7b62937b4df387fb2757fdbd01545e6d7a41",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "81f33bd77fd06fb2e4e5ea77140d7a533c51911edfeb8918407246092fbcd7d3",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/Raft/Controls.lean",
+   "id": "ownTermIsNeeded",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.OwnTermIsNeeded",
+   "type": "Raft.OwnTermIsNeeded",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910412.02,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:ownTermIsNeeded",
+ "wall_ms": 7404
+}

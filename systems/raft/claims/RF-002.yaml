@@ -1,0 +1,54 @@
+id: RF-002
+title: Each of twelve rules of Raft is needed
+statement: >-
+  With all of its rules, Raft never hands two different entries to applications at one place. Without any
+  one of twelve rules, it does.
+kind: invariant
+origin: hypothesis
+why: >-
+  An implementation must keep each of these rules, and several are easy to miss: what a follower
+  acknowledges, what it may commit, and when it may cut its log. The run of each control shows what goes wrong.
+depends_on: [RF-001]
+checks:
+  - id: tlc
+    title: Two terms, two entries, and a restart
+    engine: tlc
+    subject: model
+    bounds: 3 servers, 2 terms, logs of 2 entries, at most 3 different messages of leaders, each with at most 1 entry and with heartbeats among them, and 1 restart. The controls use bounds that are enough for their run. Six use the bounds of the main run, and four use smaller ones, one of them with 2 servers. The controls commit-any-term and ack-all use 4 and 3 terms, and they look only at runs in which one server votes and two others take turns. A run with all rules at the same bounds holds.
+    assumptions:
+      - The term, the vote, and the log are on disk before a server answers or sends.
+      - A write happens as a whole or not at all. The proof of RF-001 covers writes that stop in between.
+      - A message arrives unchanged, or not at all.
+      - The set of servers does not change. Snapshots are not covered.
+    config:
+      module: models/Raft.tla
+      constants: {Servers: [s1, s2, s3], MaxTerm: 2, MaxLog: 2, MaxRestarts: 1, MaxSends: 3, VOTE_TWICE: false, VOTE_ANY_LOG: false, VOTE_LOST: false, TERM_LOST: false, LOG_LOST: false, COMMIT_ANY_TERM: false, NO_CHECK: false, OLD_LEADER: false, CUT_ALWAYS: false, ACK_ALL: false, COMMIT_ALL: false, HALF: false}
+      invariants: [Agreement]
+      view: View
+      workers: 4
+      heap_mb: 10000
+      wall_s: 3400
+    controls:
+      - {id: vote-twice, title: "A server votes twice in a term", set: {constants: {VOTE_TWICE: true, MaxLog: 1, MaxSends: 2}, workers: 1, heap_mb: 4000}}
+      - {id: vote-any-log, title: "A server votes for any log", set: {constants: {VOTE_ANY_LOG: true}, workers: 1, heap_mb: 4000}}
+      - {id: vote-lost, title: "A restart forgets the vote", set: {constants: {VOTE_LOST: true, MaxLog: 1, MaxSends: 2}, workers: 1, heap_mb: 4000}}
+      - {id: term-lost, title: "A restart forgets the term", set: {constants: {TERM_LOST: true, MaxLog: 1, MaxSends: 2}, workers: 1, heap_mb: 4000}}
+      - {id: log-lost, title: "A restart forgets the log", set: {constants: {LOG_LOST: true}, workers: 1, heap_mb: 4000}}
+      - {id: commit-any-term, title: "A leader commits an entry of an earlier term by counting. This is Figure 8 of the Raft paper", set: {constants: {COMMIT_ANY_TERM: true, MaxTerm: 4, MaxLog: 1, MaxRestarts: 0, MaxSends: 2}, action_constraints: [Turns], workers: 1, heap_mb: 4000}}
+      - {id: no-check, title: "A follower does not compare the entry before", set: {constants: {NO_CHECK: true}, workers: 1, heap_mb: 4000}}
+      - {id: old-leader, title: "A follower accepts entries of an old leader", set: {constants: {OLD_LEADER: true}, workers: 1, heap_mb: 4000}}
+      - {id: cut-always, title: "A follower cuts its log although nothing differs", set: {constants: {CUT_ALWAYS: true}, workers: 1, heap_mb: 4000}}
+      - {id: ack-all, title: "A follower acknowledges its whole log", set: {constants: {ACK_ALL: true, MaxTerm: 3, MaxRestarts: 0}, action_constraints: [Turns], workers: 1, heap_mb: 4000}}
+      - {id: commit-all, title: "A follower commits entries that it did not compare", set: {constants: {COMMIT_ALL: true}, workers: 1, heap_mb: 4000}}
+      - {id: half, title: "Half of the servers are a quorum", set: {constants: {HALF: true, Servers: [s1, s2], MaxLog: 1, MaxRestarts: 0, MaxSends: 2}, workers: 1, heap_mb: 4000}}
+      - {id: all-rules-four-terms, title: "All rules, at the bounds of commit-any-term", expect: holds, set: {constants: {MaxTerm: 4, MaxLog: 1, MaxRestarts: 0, MaxSends: 2}, action_constraints: [Turns], workers: 1, heap_mb: 4000}}
+      - {id: all-rules-three-terms, title: "All rules, at the bounds of ack-all", expect: holds, set: {constants: {MaxTerm: 3, MaxRestarts: 0}, action_constraints: [Turns], workers: 1, heap_mb: 4000}}
+    narrate:
+      Timeout: "Server {act.actor} starts an election in term {act.t}."
+      Vote: "Server {act.actor} votes for {act.with} in term {act.t}."
+      Win: "Server {act.actor} leads term {act.t}."
+      Propose: "The leader {act.actor} of term {act.t} adds entry {act.n}."
+      Send: "The leader {act.actor} of term {act.t} sends its log up to entry {act.n}."
+      Accept: "Server {act.actor} accepts entries up to {act.n} from the leader of term {act.t}."
+      Advance: "The leader {act.actor} of term {act.t} commits {act.n} entries."
+      Restart: "Server {act.actor} restarts."

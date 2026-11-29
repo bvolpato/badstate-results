@@ -1,0 +1,52 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "789103020e10fb6d464e52b6",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "b9c218844d2d260ab052193464d020e79629c6730bd447cecdaff59c38bac6ac",
+  "BadstateFinal.lean": "4bfa85a061db6f4cc459f60e09c80a122503bd03efb22022cb962c425d9a2448",
+  "Raft/Accept.lean": "4a27306d2d7536e9da79554989950bf01c5061878c30a91483bffdfadcf443d2",
+  "Raft/Controls.lean": "509430d01ef560e2ce76e5aab0aa7b62937b4df387fb2757fdbd01545e6d7a41",
+  "Raft/Cut.lean": "757446d6bf98ae94d21fc14f4f8e95c5380d74a75b57f0b57279b7c59731f393",
+  "Raft/Early.lean": "43f4844b8b616ef0e1133d82b263223890a879db9274a6a7f93316d354b57bfb",
+  "Raft/Easy.lean": "96d952defbf1dbdbf3440e7c82d7225da5620e2d43cb8a689cf4b8767c053479",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Invariant.lean": "3b269e051240c1809f41e8aa7247bf30c37c47c14011e83d7512f5c8693de7ab",
+  "Raft/Propose.lean": "d7de2832bb55cbce5cf4a5395dc1483577cede93dec05ef807730daa397eec0e",
+  "Raft/Safety.lean": "a251905119c2a680166a6e04263aa051a2203f2ea020b02a08e1090a54f9d766",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "Raft/Timeout.lean": "958c939761ec14e2ef6e2ff557744d1cc31c04b10c080e426df6f13e257de1fa",
+  "Raft/Vote.lean": "b6c2f0c57c449a01aea2532792f4cd5e569c71ebf067c8a17398e0379c997a1f",
+  "Raft/Win.lean": "c8d7164844484af3ce5b17ec8d94ee1e17b615a7ce67c95535b8955dd9de5eaa",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "1d0a767fb72e27bd763571efca9209383775d4ec4b9b585d667a7d635393f7fb",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 20
+  },
+  "strength": "proved",
+  "summary": "Lean proved 18 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910400.9,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 29992
+}

@@ -1,0 +1,55 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "481d2d0d7001a2fc3c6dec92",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "beae2a5930be649b1c3e5e6a0951209d3883f893d0a64fa310b53b49be78fcff",
+  "Raft/Easy.lean": "96d952defbf1dbdbf3440e7c82d7225da5620e2d43cb8a689cf4b8767c053479",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "7770a1d75f438d6f9289dd7e6c8979710ede1eecb7157745d0fbb1a7ed137ed4",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Easy.lean",
+   "id": "restart",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsRestart",
+   "type": "Raft.KeepsRestart",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.52,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:restart",
+ "wall_ms": 10066
+}

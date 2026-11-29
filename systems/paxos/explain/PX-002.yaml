@@ -1,0 +1,12 @@
+claim: PX-002
+author: the agent that built this system
+summary:
+- text: The theorem of PX-001 says which sizes are safe. The model checker looked at all 16 pairs for
+    four acceptors, and agrees with the theorem on each.
+  refs:
+  - check:tlc
+  - claim:PX-001
+- text: The six pairs with p + q up to 4 have a run that chooses two values.
+  refs:
+  - check:tlc
+next: []

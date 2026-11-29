@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2e07904f3e4be113a1a5a34c",
+ "check": "lean",
+ "claim": "RF-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "219634e2f6da01502d28d3ed27da38790fc8819a6551159f313068ed8bacbb23",
+  "Raft/Inv.lean": "08412297a7f70b633f8fb9e3922cc6685c7048ad9c4833e065e64016fd1d4a85",
+  "Raft/Spec.lean": "2a40f115e66bc785afc99f987fc200bac6a59cbaf515b0be8abe589538b0e3ca",
+  "Raft/Timeout.lean": "958c939761ec14e2ef6e2ff557744d1cc31c04b10c080e426df6f13e257de1fa",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "1e7f183b50c3804bd487bb2939ac116f249a753b15d0b188c80b78807aec44a8",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Raft/Timeout.lean",
+   "id": "timeout",
+   "kernel": true,
+   "proved": true,
+   "statement": "Raft.KeepsTimeout",
+   "type": "Raft.KeepsTimeout",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "58f08c73105a",
+ "sandbox": "sandbox",
+ "started": 1795910401.01,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:timeout",
+ "wall_ms": 10679
+}

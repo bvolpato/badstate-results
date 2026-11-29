@@ -1,0 +1,18 @@
+claim: PX-003
+author: the agent that built this system
+summary:
+- text: 'Four facts must be on disk: the promise, the ballot and the value of the last vote, and that
+    a proposer used a ballot. All 16 choices were checked, and only one is safe.'
+  refs:
+  - check:tlc
+- text: If an acceptor forgets its promise, it votes in an old ballot after it helped a newer one.
+  refs:
+  - cell:tlc/promise_on=memory,ballot_on=disk,value_on=disk,proposer_on=disk
+- text: If a proposer forgets that it used a ballot, it can propose a second value in it.
+  refs:
+  - cell:tlc/promise_on=disk,ballot_on=disk,value_on=disk,proposer_on=memory
+- text: If an acceptor forgets only the ballot of its vote, two ballots are not enough to see the fault.
+    Three ballots are. A check with two ballots would have called this safe.
+  refs:
+  - cell:tlc/promise_on=disk,ballot_on=memory,value_on=disk,proposer_on=disk
+next: []

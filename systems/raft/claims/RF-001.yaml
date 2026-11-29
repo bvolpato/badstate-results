@@ -1,0 +1,50 @@
+id: RF-001
+title: Raft never applies two different entries
+statement: >-
+  For every number of servers and every run, two servers never hand different entries to their
+  applications at one place, at the same time or at different times, also after restarts, if each two election quorums share a server and each election quorum shares
+  a server with each storage quorum. Storage quorums do not need to share a server.
+kind: invariant
+origin: stated
+why: >-
+  This is the promise of Raft. A model check covers a few servers and terms. This proof covers all of
+  them, with messages that are lost, repeated, and delayed, and with restarts.
+checks:
+  - id: lean
+    title: Lean proof for every number of servers
+    engine: lean
+    subject: model
+    bounds: None. The proof covers every number of servers, terms, entries, and messages, and every schedule.
+    assumptions:
+      - The term, the vote, and the log are on disk before a server answers or sends, before it counts its own vote or its own log, and before its application gets an entry.
+      - A server can write its commit number to disk as well, but only after the term and each entry that the number counts, the last one included. After a restart its number is at most the one before.
+      - The term and the vote are one write, and an entry is one write. A follower first removes the entries that differ, from the end of its log, and then writes the new ones in their order. It can stop after each of these writes, also before the term of the message is on its disk.
+      - A message arrives unchanged, or not at all.
+      - The set of servers does not change. Snapshots and changes of membership are not covered.
+      - The proof is about safety. It does not say that a leader is ever elected.
+    config:
+      root: proofs
+      spec: proofs/Raft/Spec.lean
+      lib: [proofs/Raft/Inv.lean]
+      wall_s: 1200
+      obligations:
+        - {id: timeout, statement: Raft.KeepsTimeout, file: proofs/Raft/Timeout.lean, theorem: Raft.keepsTimeout}
+        - {id: vote, statement: Raft.KeepsVote, file: proofs/Raft/Vote.lean, theorem: Raft.keepsVote}
+        - {id: win, statement: Raft.KeepsWin, file: proofs/Raft/Win.lean, theorem: Raft.keepsWin}
+        - {id: propose, statement: Raft.KeepsPropose, file: proofs/Raft/Propose.lean, theorem: Raft.keepsPropose}
+        - {id: accept, statement: Raft.KeepsAccept, file: proofs/Raft/Accept.lean, theorem: Raft.keepsAccept}
+        - {id: cut, statement: Raft.KeepsCut, file: proofs/Raft/Cut.lean, theorem: Raft.keepsCut}
+        - {id: early, statement: Raft.KeepsEarly, file: proofs/Raft/Early.lean, theorem: Raft.keepsEarly}
+        - {id: send, statement: Raft.KeepsSend, file: proofs/Raft/Easy.lean, theorem: Raft.keepsSend}
+        - {id: self, statement: Raft.KeepsSelf, file: proofs/Raft/Easy.lean, theorem: Raft.keepsSelf}
+        - {id: advance, statement: Raft.KeepsAdvance, file: proofs/Raft/Easy.lean, theorem: Raft.keepsAdvance}
+        - {id: newTerm, statement: Raft.KeepsNewTerm, file: proofs/Raft/Easy.lean, theorem: Raft.keepsNewTerm}
+        - {id: restart, statement: Raft.KeepsRestart, file: proofs/Raft/Easy.lean, theorem: Raft.keepsRestart}
+        - {id: invariant, statement: Raft.Invariant, uses: [timeout, vote, win, propose, send, accept, cut, early, self, advance, newTerm, restart], file: proofs/Raft/Invariant.lean, theorem: Raft.invariant}
+        - {id: electionSafety, statement: Raft.ElectionSafety, uses: [invariant], file: proofs/Raft/Safety.lean, theorem: Raft.electionSafety}
+        - {id: logMatching, statement: Raft.LogMatching, uses: [invariant], file: proofs/Raft/Safety.lean, theorem: Raft.logMatching}
+        - {id: leaderCompleteness, statement: Raft.LeaderCompleteness, uses: [invariant], file: proofs/Raft/Safety.lean, theorem: Raft.leaderCompleteness}
+        - {id: stateMachineSafety, statement: Raft.StateMachineSafety, uses: [invariant], file: proofs/Raft/Safety.lean, theorem: Raft.stateMachineSafety}
+        - {id: canCommit, statement: Raft.CanCommit, file: proofs/Raft/Controls.lean, theorem: Raft.canCommit}
+        - {id: meetingIsNeeded, statement: Raft.MeetingIsNeeded, file: proofs/Raft/Controls.lean, theorem: Raft.meetingIsNeeded, control: true}
+        - {id: ownTermIsNeeded, statement: Raft.OwnTermIsNeeded, file: proofs/Raft/Controls.lean, theorem: Raft.ownTermIsNeeded, control: true}

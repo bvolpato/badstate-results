@@ -1,0 +1,81 @@
+slug: paxos
+title: Paxos
+kind: protocol
+summary: Acceptors choose one value, although messages are lost, repeated, and delayed, and acceptors
+  restart. Which quorums does that need, and what must be on disk?
+atlas:
+  components:
+  - id: proposer
+    title: Proposer
+    kind: role
+    summary: Asks a quorum, and proposes the value that the answers allow.
+  - id: acceptor
+    title: Acceptor
+    kind: role
+    summary: Answers, promises, and votes.
+  - id: disk
+    title: Disk
+    kind: storage
+    summary: Promise and last vote. They survive a restart.
+  edges:
+  - from: proposer
+    to: acceptor
+    label: ballot
+  - from: acceptor
+    to: proposer
+    label: promise, last vote
+  - from: proposer
+    to: acceptor
+    label: proposal
+  - from: acceptor
+    to: disk
+    label: before each answer
+  state:
+  - id: promise
+    owner: disk
+    title: highest ballot that was answered
+    durable: true
+  - id: ballot
+    owner: disk
+    title: ballot of the last vote
+    durable: true
+  - id: value
+    owner: disk
+    title: value of the last vote
+    durable: true
+  - id: used
+    owner: proposer
+    title: ballots that were used
+    durable: true
+  actions:
+  - id: Answer
+    component: acceptor
+    title: Promise to ignore lower ballots, and tell the last vote
+  - id: Propose
+    component: proposer
+    title: Take the value of the highest vote
+  - id: Accept
+    component: acceptor
+    title: Vote, if nothing higher was promised
+  faults:
+  - A message is lost, comes twice, or comes late.
+  - A server restarts and forgets what is not on disk.
+labs:
+- title: What must be on disk?
+  summary: Each point is one choice of what a server keeps on disk and what only in memory. TLC checks
+    every point.
+  axes:
+    promise_on:
+    - memory
+    - disk
+    ballot_on:
+    - memory
+    - disk
+    value_on:
+    - memory
+    - disk
+    proposer_on:
+    - memory
+    - disk
+  checks:
+  - PX-003/tlc

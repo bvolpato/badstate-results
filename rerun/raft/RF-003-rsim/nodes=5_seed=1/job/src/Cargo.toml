@@ -1,0 +1,19 @@
+[package]
+name = "rsim"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "rsim"
+path = "src/main.rs"
+
+[dependencies]
+raft = { version = "=0.7.0", default-features = false, features = ["prost-codec"] }
+slog = { version = "2", features = ["max_level_off", "release_max_level_off"] }
+
+[patch.crates-io]
+raft-proto = { path = "raft-proto" }
+
+[profile.release]
+debug = false

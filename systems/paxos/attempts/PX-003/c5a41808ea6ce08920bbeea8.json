@@ -1,0 +1,813 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "c5a41808ea6ce08920bbeea8",
+ "check": "tlc",
+ "claim": "PX-003",
+ "engine": "tlc",
+ "host": "w3",
+ "inputs": {
+  "Paxos.cfg": "ba9d0e13e7db0050bbb67ae95491b1a558a74810b53029abaf5c55502b7284b7",
+  "Paxos.tla": "dab16d341eb04af11bdaec3c055763bcfc4fcd2598d1469d0d8fb6ca4c66459c"
+ },
+ "job_id": "7dba1a7e34e9bd6ea1e131e4c82c30db100d5881c4b05eae9fa5778ae991222e",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 12,
+   "distinct": 290460,
+   "states": 998904
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks Agreement after 11 steps.",
+  "trace": {
+   "actors": [
+    "a1",
+    "a2",
+    "a3",
+    "proposer 1",
+    "proposer 2"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "answers": [],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "proposals": [],
+      "restarts": 0,
+      "used": [],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": ""
+    },
+    {
+     "action": "Answer",
+     "actor": "a1",
+     "changed": [
+      "promise",
+      "answers"
+     ],
+     "index": 2,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 1,
+       "a2": 0,
+       "a3": 0
+      },
+      "proposals": [],
+      "restarts": 0,
+      "used": [],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "Acceptor a1 answers ballot 1. Its last vote is for none."
+    },
+    {
+     "action": "Answer",
+     "actor": "a2",
+     "changed": [
+      "promise",
+      "answers"
+     ],
+     "index": 3,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 1,
+       "a2": 1,
+       "a3": 0
+      },
+      "proposals": [],
+      "restarts": 0,
+      "used": [],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "Acceptor a2 answers ballot 1. Its last vote is for none."
+    },
+    {
+     "action": "Answer",
+     "actor": "a1",
+     "changed": [
+      "promise",
+      "answers"
+     ],
+     "index": 4,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 2,
+       "a2": 1,
+       "a3": 0
+      },
+      "proposals": [],
+      "restarts": 0,
+      "used": [],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "Acceptor a1 answers ballot 2. Its last vote is for none."
+    },
+    {
+     "action": "Answer",
+     "actor": "a2",
+     "changed": [
+      "promise",
+      "answers"
+     ],
+     "index": 5,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 2,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [],
+      "restarts": 0,
+      "used": [],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "Acceptor a2 answers ballot 2. Its last vote is for none."
+    },
+    {
+     "action": "Propose",
+     "actor": "proposer 1",
+     "changed": [
+      "used",
+      "proposals"
+     ],
+     "index": 6,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 2,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       }
+      ],
+      "restarts": 0,
+      "used": [
+       1
+      ],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "The proposer of ballot 1 proposes x."
+    },
+    {
+     "action": "Propose",
+     "actor": "proposer 2",
+     "changed": [
+      "used",
+      "proposals"
+     ],
+     "index": 7,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 0,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 2,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 0,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "none",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": []
+     },
+     "text": "The proposer of ballot 2 proposes y."
+    },
+    {
+     "action": "Accept",
+     "actor": "a1",
+     "changed": [
+      "ballot",
+      "value",
+      "votes"
+     ],
+     "index": 8,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 2,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 2,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 0,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "y",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": [
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "y"
+       }
+      ]
+     },
+     "text": "Acceptor a1 votes for y in ballot 2."
+    },
+    {
+     "action": "Restart",
+     "actor": "a1",
+     "changed": [
+      "restarts",
+      "promise"
+     ],
+     "index": 9,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 2,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 0,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 1,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "y",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": [
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "y"
+       }
+      ]
+     },
+     "text": "Acceptor a1 restarts."
+    },
+    {
+     "action": "Accept",
+     "actor": "a1",
+     "changed": [
+      "ballot",
+      "value",
+      "promise",
+      "votes"
+     ],
+     "index": 10,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 1,
+       "a2": 0,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 1,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 1,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "x",
+       "a2": "none",
+       "a3": "none"
+      },
+      "votes": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "y"
+       }
+      ]
+     },
+     "text": "Acceptor a1 votes for x in ballot 1."
+    },
+    {
+     "action": "Accept",
+     "actor": "a2",
+     "changed": [
+      "ballot",
+      "value",
+      "votes"
+     ],
+     "index": 11,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 1,
+       "a2": 2,
+       "a3": 0
+      },
+      "promise": {
+       "a1": 1,
+       "a2": 2,
+       "a3": 0
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 1,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "x",
+       "a2": "y",
+       "a3": "none"
+      },
+      "votes": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "y"
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "y"
+       }
+      ]
+     },
+     "text": "Acceptor a2 votes for y in ballot 2."
+    },
+    {
+     "action": "Accept",
+     "actor": "a3",
+     "changed": [
+      "ballot",
+      "value",
+      "promise",
+      "votes"
+     ],
+     "index": 12,
+     "state": {
+      "answers": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 1,
+        "v": "none",
+        "vb": 0
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "none",
+        "vb": 0
+       }
+      ],
+      "ballot": {
+       "a1": 1,
+       "a2": 2,
+       "a3": 1
+      },
+      "promise": {
+       "a1": 1,
+       "a2": 2,
+       "a3": 1
+      },
+      "proposals": [
+       {
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "b": 2,
+        "v": "y"
+       }
+      ],
+      "restarts": 1,
+      "used": [
+       1,
+       2
+      ],
+      "value": {
+       "a1": "x",
+       "a2": "y",
+       "a3": "x"
+      },
+      "votes": [
+       {
+        "a": "a1",
+        "b": 1,
+        "v": "x"
+       },
+       {
+        "a": "a1",
+        "b": 2,
+        "v": "y"
+       },
+       {
+        "a": "a2",
+        "b": 2,
+        "v": "y"
+       },
+       {
+        "a": "a3",
+        "b": 1,
+        "v": "x"
+       }
+      ]
+     },
+     "text": "Acceptor a3 votes for x in ballot 1."
+    }
+   ],
+   "violated": "Agreement"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "79e90e152330",
+ "sandbox": "sandbox",
+ "started": 1795910423.3,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "promise_on=memory,ballot_on=disk,value_on=disk,proposer_on=disk",
+ "wall_ms": 10356
+}

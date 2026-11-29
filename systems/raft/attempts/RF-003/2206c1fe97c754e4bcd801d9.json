@@ -1,0 +1,42 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2206c1fe97c754e4bcd801d9",
+ "check": "rsim",
+ "claim": "RF-003",
+ "engine": "cargo",
+ "host": "w2",
+ "inputs": {
+  "src/Cargo.lock": "8e62e21edbae663af1c9809e3bb400fbffddb8a79fc7e19d62db52e37c4b34a1",
+  "src/Cargo.toml": "b9e53b07e634937198cb136e3b359d1029d1936f2e3ade4855887eb945efaa4a",
+  "src/raft-proto/Cargo.toml": "2d8462051cc601f719fa0a7ce3a04c7964e60dd678d6a8d2020c95ad1495ddfc",
+  "src/raft-proto/src/confchange.rs": "b49e9480f71eb0f3947a7070604325c3dce3ed29091a6c425f84d42327c1a3d7",
+  "src/raft-proto/src/confstate.rs": "2a245de0ce995ad55c60002acc56b86d09a8ec2cc1c7acdebd1d395ddc3f30f6",
+  "src/raft-proto/src/lib.rs": "2f9cabe13eb4b382b6ddaf0669ad62060ac7a5d17ab2a77a5bb73187fd859217",
+  "src/raft-proto/src/protos/eraftpb.rs": "e304c57de1767b77241e1e880c3cccbefc3cdc71df96d22f2519012f268ae36b",
+  "src/raft-proto/src/protos/mod.rs": "7cda43dea9a215159360b2eb338d488e911a677833a6dc4025074d1dbf12e225",
+  "src/raft-proto/src/protos/wrapper_eraftpb.rs": "8f09ba45b86cf26ea195af1f231ae32da97784c7c823d85294d986383c29c100",
+  "src/src/main.rs": "d0a2a12ad02f7ea35369cc86bc15f353855d2cc6ebd397cecb6c5fe1995852a7"
+ },
+ "job_id": "1ffa361c0f5a69ae9cba228fefffd9fbf8ad3bf62a70603a1c4c0167ff6fed6a",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "cases": 120000,
+   "seed": 2
+  },
+  "strength": "sampled",
+  "summary": "120000 runs of 500 steps with 3 nodes: 940567 elections, 27777744 applied entries, 1691066 restarts. No promise was broken.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "1f970af5a31b",
+ "sandbox": "sandbox",
+ "started": 1795910402.27,
+ "tools": {
+  "rust": "1.99.1"
+ },
+ "variant": "nodes=3,seed=2",
+ "wall_ms": 122106
+}
