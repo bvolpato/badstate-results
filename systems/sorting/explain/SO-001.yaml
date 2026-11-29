@@ -1,0 +1,17 @@
+claim: SO-001
+author: the agent that built this system
+summary:
+- text: The output must be in order and must be a permutation of the input. The proof handles the two
+    halves separately.
+  refs:
+  - obligation:lean/sortOrders
+  - obligation:lean/sortKeepsAll
+- text: Both halves rest on facts about one merge step.
+  refs:
+  - obligation:lean/mergeKeepsOrder
+  - obligation:lean/mergeKeepsAll
+- text: The control shows why the second half matters. A merge that drops one of two equal elements still
+    gives a list in order.
+  refs:
+  - obligation:lean/duplicatesAreCaught
+next: []

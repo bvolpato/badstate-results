@@ -1,0 +1,36 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "08c144bf1d5bdc986f77fca8",
+ "check": "tlc",
+ "claim": "SQ-001",
+ "engine": "tlc",
+ "host": "w1",
+ "inputs": {
+  "Spsc.cfg": "b41a39f8f1523cec2793c40082330c3a25d5481e77d54ba8254db32f92e68c9c",
+  "Spsc.tla": "5a6b389d60014c3defe94ba62a5bf5ebf9addd02777b58a11c90d94029b9fbf7"
+ },
+ "job_id": "cdc87bde533bffa453e91e321e2322d8e69a648f5225cdb36c6488647da7799e",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 19,
+   "distinct": 115,
+   "states": 205
+  },
+  "strength": "bounded",
+  "summary": "TLC explored all 115 states in the bounds.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "push_load_tail=Acquire,push_load_head=Acquire,push_store_tail=Release,pop_load_head=Acquire,pop_load_tail=Acquire,pop_store_head=Release",
+ "wall_ms": 1645
+}

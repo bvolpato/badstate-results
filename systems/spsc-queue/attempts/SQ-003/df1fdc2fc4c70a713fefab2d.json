@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "df1fdc2fc4c70a713fefab2d",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "w1",
+ "inputs": {
+  "BadstateAudit.lean": "48b43d329f864150e83e8310b5b299f3cdf7d6f90efb8f16b43f3547d471a4d7",
+  "Spsc/SlotsDoNotCollide.lean": "c55ad52d87092687b3fc094588d25f3571d00eb4f4e5953d31669045f45e4ac3",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "75625203daf57222cc6f796463d1083e6f170697c55958d08e1c2b980998014d",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Spsc/SlotsDoNotCollide.lean",
+   "id": "slotsDoNotCollide",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.SlotsDoNotCollide",
+   "type": "Spsc.SlotsDoNotCollide",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:slotsDoNotCollide",
+ "wall_ms": 5604
+}

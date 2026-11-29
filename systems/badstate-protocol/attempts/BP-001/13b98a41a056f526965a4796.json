@@ -1,0 +1,399 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "13b98a41a056f526965a4796",
+ "check": "tlc",
+ "claim": "BP-001",
+ "engine": "tlc",
+ "host": "w4",
+ "inputs": {
+  "Protocol.cfg": "b87ba55f2775151faa9543ed719ad83da975a73924c0e698978befbc62e11938",
+  "Protocol.tla": "7ee51fcfda3216de51ba201fa8e29d1d8ccd879bd88056954f2076305e1b79e2",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2"
+ },
+ "job_id": "a16a55d1bd73e6a8fa57d39ff2adb258f1d8f3904f184dc1232fec96a4e3ff09",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 6,
+   "distinct": 492,
+   "states": 852
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks NothingIsLost after 5 steps.",
+  "trace": {
+   "actors": [
+    "controller",
+    "h1"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [],
+      "wasted": false,
+      "watch": [],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": ""
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 2,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 1 to a host."
+    },
+    {
+     "action": "Submit",
+     "actor": "controller",
+     "changed": [
+      "worker"
+     ],
+     "index": 3,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "running",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The worker starts attempt 1."
+    },
+    {
+     "action": "DieLate",
+     "actor": "h1",
+     "changed": [
+      "late",
+      "crashes",
+      "worker"
+     ],
+     "index": 4,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [
+       1
+      ],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "dead",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The runner of attempt 1 dies right after it wrote its result."
+    },
+    {
+     "action": "Fail",
+     "actor": "controller",
+     "changed": [
+      "att"
+     ],
+     "index": 5,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "failed"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [
+       1
+      ],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "dead",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The worker reports that the runner of attempt 1 is dead. The queue marks it as failed."
+    },
+    {
+     "action": "Delete",
+     "actor": "h1",
+     "changed": [
+      "wasted",
+      "worker"
+     ],
+     "index": 6,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "failed"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [
+       1
+      ],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": true,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "gone",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The worker deletes the files of attempt 1."
+    }
+   ],
+   "violated": "NothingIsLost"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:death-is-a-guess",
+ "wall_ms": 1336
+}

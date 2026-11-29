@@ -1,0 +1,8 @@
+claim: BP-003
+check: trace
+digest: f012582f812271bf8f60a2c8d9aa8c5ceac080de5665199a377a2c2504a8ff38
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: TLC reads each event with the shared rules and stops at the first one that they forbid. The log
+  names the code of the run, which equals the current code, and it contains no fault, as the bounds say.

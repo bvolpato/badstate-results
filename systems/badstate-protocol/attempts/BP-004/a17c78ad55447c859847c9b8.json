@@ -1,0 +1,825 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "a17c78ad55447c859847c9b8",
+ "check": "tlc",
+ "claim": "BP-004",
+ "engine": "tlc",
+ "host": "w1",
+ "inputs": {
+  "Protocol.cfg": "c6d6d602c662dbcf474b9e6ee00b7e256adff8b16c0a58d953a88afc9cc6b427",
+  "Protocol.tla": "7ee51fcfda3216de51ba201fa8e29d1d8ccd879bd88056954f2076305e1b79e2",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2"
+ },
+ "job_id": "6ddaf4fbb5a3457800d65ea4eac8313e2de5a5f717407eb753748719b4348326",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 13,
+   "distinct": 29543,
+   "states": 80588
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks HostsDiffer after 12 steps.",
+  "trace": {
+   "actors": [
+    "controller",
+    "h1"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [],
+      "wasted": false,
+      "watch": [],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": ""
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 2,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 1 to a host."
+    },
+    {
+     "action": "Submit",
+     "actor": "controller",
+     "changed": [
+      "worker"
+     ],
+     "index": 3,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "running",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The worker starts attempt 1."
+    },
+    {
+     "action": "Finish",
+     "actor": "h1",
+     "changed": [
+      "worker"
+     ],
+     "index": 4,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "done",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The host finishes attempt 1. The result is in its files."
+    },
+    {
+     "action": "GiveUp",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "crashes",
+      "watch",
+      "ask"
+     ],
+     "index": 5,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [],
+      "worker": [
+       "done",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The host does not answer. The queue marks attempt 1 as lost."
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 6,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       2
+      ],
+      "worker": [
+       "done",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 2 to a host."
+    },
+    {
+     "action": "Submit",
+     "actor": "controller",
+     "changed": [
+      "worker"
+     ],
+     "index": 7,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       2
+      ],
+      "worker": [
+       "done",
+       "running",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The worker starts attempt 2."
+    },
+    {
+     "action": "Finish",
+     "actor": "h1",
+     "changed": [
+      "worker"
+     ],
+     "index": 8,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The host finishes attempt 2. The result is in its files."
+    },
+    {
+     "action": "Fetch",
+     "actor": "controller",
+     "changed": [
+      "got"
+     ],
+     "index": 9,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [
+       2
+      ],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The controller copies the result of attempt 2 into memory."
+    },
+    {
+     "action": "Record",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "writes"
+     ],
+     "index": 10,
+     "state": {
+      "acked": [],
+      "ask": true,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "recorded"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [
+       2
+      ],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "text": "The queue stores the result of attempt 2."
+    },
+    {
+     "action": "Ask",
+     "actor": "controller",
+     "changed": [
+      "watch",
+      "ask"
+     ],
+     "index": 11,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "recorded"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [
+       2
+      ],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       1,
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "text": "The controller asks the worker again what it has."
+    },
+    {
+     "action": "Fetch",
+     "actor": "controller",
+     "changed": [
+      "got"
+     ],
+     "index": 12,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "lost"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "recorded"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [
+       1,
+       2
+      ],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       1,
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "text": "The controller copies the result of attempt 1 into memory."
+    },
+    {
+     "action": "Record",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "writes"
+     ],
+     "index": 13,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "recorded"
+       },
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "recorded"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 1,
+      "got": [
+       1,
+       2
+      ],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       1,
+       2
+      ],
+      "worker": [
+       "done",
+       "done",
+       "none",
+       "none"
+      ],
+      "writes": [
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "text": "The queue stores the result of attempt 1."
+    }
+   ],
+   "violated": "HostsDiffer"
+  },
+  "verdict": "refuted"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "main",
+ "wall_ms": 3013
+}

@@ -1,0 +1,9 @@
+claim: BP-001
+check: tlc
+digest: ab686073e5bae372f6232ed660c3a4e281c81c3dd3b643d3eee4c1d4b3349f00
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: The three invariants match the sentence, each has a control that breaks it, and need means the
+  number of confirmations. The worker now reports done whenever a result exists and treats an unknown
+  start as alive, so it agrees with the listed assumption. The named tests exist.

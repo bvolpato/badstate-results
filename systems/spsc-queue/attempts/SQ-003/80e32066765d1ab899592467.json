@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "80e32066765d1ab899592467",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "7be4896fae2f9780b0cd674c25be99d5e753420f49c3979bb88505a9308627c2",
+  "Spsc/SlotsHoldItems.lean": "23268dd3e7a34491288387d225086f647ecf9d5742c5f1b60d93be34ce00e1a6",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "ecea50e9ad7e307b78906ba40e0cd097b8027dcb9aac2ff29d31e49670fc8c37",
+ "max_rss_mb": 20,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Spsc/SlotsHoldItems.lean",
+   "id": "slotsHoldItems",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.SlotsHoldItems",
+   "type": "Spsc.IndexesAreSafe → Spsc.SlotsDoNotCollide → Spsc.SlotsHoldItems",
+   "uses": [
+    "indexesAreSafe",
+    "slotsDoNotCollide"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:slotsHoldItems",
+ "wall_ms": 52969
+}

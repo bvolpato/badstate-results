@@ -1,0 +1,8 @@
+claim: SO-002
+check: exhaustive
+digest: 9f280debb332e9caf71f3c0079f78c5bd2a6bd2b372610dbcb0d5e408fe59e39
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: The harness compares all 3,280 arrays with the sorted pairs of key and position, so one equality
+  covers order, completeness, and stability. Both controls fail on the fault that their title names.

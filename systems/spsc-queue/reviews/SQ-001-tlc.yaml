@@ -1,0 +1,9 @@
+claim: SQ-001
+check: tlc
+digest: 1d22534b67164e1c8639fe9e25e14f24721fe5b0c3b3a81b3f902b44fed63501
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: With the listed rule about own stores, the 64 points support the sentence within the bounds. The
+  model itself does not read the two own loads, so the support for Relaxed own loads comes from that rule
+  and from Loom.

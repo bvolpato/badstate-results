@@ -1,0 +1,15 @@
+[package]
+name = "spsc-loom"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "spsc_loom"
+path = "src/main.rs"
+
+[dependencies]
+loom = "=0.7.2"
+
+[profile.release]
+debug = false

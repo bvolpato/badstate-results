@@ -1,0 +1,33 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "df0b53b2da020b23be25b25f",
+ "check": "exhaustive",
+ "claim": "SO-002",
+ "engine": "python",
+ "host": "w4",
+ "inputs": {
+  "check_sort.py": "4b6033cfef0e76199bf4f8b2b475e38419e162145ca105dbd7343ae2631a3db3",
+  "merge_sort.py": "f6f741f2c855511f07d379b78f4a2dff19b8fe5ba2321a2811c16e474ecbb09c"
+ },
+ "job_id": "f02c8299522c5efe4d5d3856b47f41ef1d9635b38e8eb80a0e62e540d16c5c96",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "cases": 3280
+  },
+  "strength": "bounded",
+  "summary": "All 3280 arrays sort correctly and stay stable.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "python": "3.13.18"
+ },
+ "variant": "main",
+ "wall_ms": 183
+}

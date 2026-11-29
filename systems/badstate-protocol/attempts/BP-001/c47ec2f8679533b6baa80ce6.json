@@ -1,0 +1,37 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "c47ec2f8679533b6baa80ce6",
+ "check": "tlc",
+ "claim": "BP-001",
+ "engine": "tlc",
+ "host": "w2",
+ "inputs": {
+  "Protocol.cfg": "0ccf4007ade948270a0e3c6a4dc11c74493dbf1797fb46f95eb17ac464ba69fd",
+  "Protocol.tla": "7ee51fcfda3216de51ba201fa8e29d1d8ccd879bd88056954f2076305e1b79e2",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2"
+ },
+ "job_id": "284d3b218c14f8d374e646c3e7b5fc1e3ea3234b175d1bb8fed191121be63ce9",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 32,
+   "distinct": 1988171,
+   "states": 7855919
+  },
+  "strength": "bounded",
+  "summary": "TLC explored all 1988171 states in the bounds.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "main",
+ "wall_ms": 114551
+}

@@ -1,0 +1,153 @@
+{
+ "title": "Binary search and merge sort, proved and explained",
+ "headline": "Lean proofs for every array and every list, split into statements that machines check in any order, next to the 32-bit fault that stayed in the Java library for about nine years.",
+ "kind": "proof",
+ "date": "2026-11-28",
+ "claims": [
+  "binary-search/BS-001",
+  "binary-search/BS-002",
+  "binary-search/BS-003",
+  "binary-search/BS-004",
+  "sorting/SO-001",
+  "sorting/SO-002",
+  "sorting/SO-003"
+ ],
+ "limits": "The proofs are about Lean functions. The sort also runs as a Python program on small arrays.",
+ "digest": "5fdac95f389a180568db95e71b8f73b143e01b72ef49acd97828e02c67117375",
+ "evidence": {
+  "binary-search/BS-001": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "For every array in order and every value x, the search returns an index that holds x if x is in the array, and returns nothing if x is not in the array.",
+   "checks": {
+    "lean": {
+     "verdict": "holds",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "673c9381c3dc81b5755a7a12e0dda350dce2dd98f0e0cc58f96cecba301e44ea",
+     "jobs": {
+      "assembly": "959a543179c7b9e4857f608acaea4f48e9cc06f8b135e0c353b6c25dc0afd028",
+      "obligation:midInside": "6525ab61a839caea1e51858cee99052c4a7ee3a14a1bb95fd9a674120144ace0",
+      "obligation:foundIsRight": "bfb04bd4a5479aed6999f562269e235bf749ebc2452b0f53437d50cc35985f86",
+      "obligation:missMeansAbsent": "60b89dbfd6eee2a333ef081bf6342e32c9c5db5b4f369a041a893433e6097d5c",
+      "obligation:correct": "5acb677703962096826d60667c2aa87ffac4ccb8cc401dfe26b13382944d9e45",
+      "obligation:orderIsNeeded": "ddc430b96217bc4a490f8833516502d37d0508e4f8345ae73295a9ebefff7fe6",
+      "obligation:offByOneIsCaught": "507701068073beab77ab5bb533f090d3728dc5cc552d72044b68e37b5d301bda"
+     }
+    }
+   }
+  },
+  "binary-search/BS-002": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "A search of n elements reads at most log2(n) + 1 of them.",
+   "checks": {
+    "lean": {
+     "verdict": "holds",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "949aa8573a7b938e8d17f613f29e379290329236412a0f7049d43316208ee736",
+     "jobs": {
+      "assembly": "424ccee6d9a92006799291319c0ee1ff5197bf0f13e73315292b69035e15074a",
+      "obligation:fast": "02fe18d05e3a17dbba0be4349ee072a0f01e986b65df7e8a0e8e0bc6943f084f",
+      "obligation:slowSearchIsCaught": "6cf80cf7bcfb453dc1d26f2b4d84156e9af324609d0165b5a712c912c8621f6a"
+     }
+    }
+   }
+  },
+  "binary-search/BS-003": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "For 32-bit signed integers with 0 <= lo < hi, the value lo + (hi - lo) / 2 is at least lo and less than hi.",
+   "checks": {
+    "z3": {
+     "verdict": "holds",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "ed229cdd8288062a7cf440ea8945ab2743503a2a9afae70329f6994e82bb2279",
+     "jobs": {
+      "main": "217d3c15b8186b284b1bf7497c204c5e1651242c5e135b6d787b8e6ed99c8cfb",
+      "control:naive": "fe5df30cf51620f26812d44b9e7ba6c2683150133abf6a03ef3a61a6d95f16bc"
+     }
+    }
+   }
+  },
+  "binary-search/BS-004": {
+   "verdict": "refuted",
+   "finding": false,
+   "statement": "For 32-bit signed integers with 0 <= lo < hi, the value (lo + hi) / 2 is at least lo and less than hi.",
+   "checks": {
+    "z3": {
+     "verdict": "refuted",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "27524ad753016267feecc69a4cf1b9b0e1b9ed0baccbf63b15289d955f3ba3b3",
+     "jobs": {
+      "main": "fe5df30cf51620f26812d44b9e7ba6c2683150133abf6a03ef3a61a6d95f16bc",
+      "control:safe": "217d3c15b8186b284b1bf7497c204c5e1651242c5e135b6d787b8e6ed99c8cfb"
+     }
+    }
+   }
+  },
+  "sorting/SO-001": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "For every list of integers, the output of the sort is in order and is a permutation of the input.",
+   "checks": {
+    "lean": {
+     "verdict": "holds",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "853fac550c443fd2fe3957dc85dc87540ef2d4a59bfe7becddecced789b4140c",
+     "jobs": {
+      "assembly": "df7403c297c7a5fb3b61c6d3d1e4f01dd6b2926986a3f490f39196bee41c8cd5",
+      "obligation:mergeKeepsAll": "9463278dd0678e5bd1a9725aafe229921e11d3beeac90866e049b3bfa1300348",
+      "obligation:mergeKeepsOrder": "1f67d10329115301441607ca67cd0c1e710a6e291b22106d846677f3475d8d59",
+      "obligation:sortKeepsAll": "197a77c40ee11614ab2a73566edd8a3fa9902634ca8700a0e15609870e1bad65",
+      "obligation:sortOrders": "cd088996b195dc3d619f97f085720d39b724800d9ffbd69d1706da558371e2b1",
+      "obligation:correct": "17377b97ab36ac2222b8902bd59da28a9599cb37f835027089b8f24088521df7",
+      "obligation:duplicatesAreCaught": "6c0aa43e5cd53efb2af050d2dd7df27cb0799d1629247e32f425ed8758369265",
+      "obligation:orderIsNeeded": "00ed3c4084a5d2a9523e5888b14e452d87c558828d82d596ddac980e11e31953"
+     }
+    }
+   }
+  },
+  "sorting/SO-002": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "For every array of up to 7 elements with 3 different keys, the Python program returns the keys in order, keeps every element, and keeps the original order of elements with equal keys.",
+   "checks": {
+    "exhaustive": {
+     "verdict": "holds",
+     "strength": "bounded",
+     "subject": "code",
+     "statement_digest": "9f280debb332e9caf71f3c0079f78c5bd2a6bd2b372610dbcb0d5e408fe59e39",
+     "jobs": {
+      "main": "f02c8299522c5efe4d5d3856b47f41ef1d9635b38e8eb80a0e62e540d16c5c96",
+      "control:unstable": "8f166af3f267fea5ba7e935e836faf0497cef04b5bbf3024cc04c3ab7ca52fd0",
+      "control:loses": "8e9dc45865b50ae9c95379b06d74e1a0d18314349a3acbe89e10b567d6b113d5"
+     }
+    }
+   }
+  },
+  "sorting/SO-003": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "If two lists are both in order and both are permutations of one input, they are the same list.",
+   "checks": {
+    "lean": {
+     "verdict": "holds",
+     "strength": "proved",
+     "subject": "model",
+     "statement_digest": "d0e69f1b48977bc6601e9d482c19e767b944cb426265e2c20d27770b98bedd45",
+     "jobs": {
+      "assembly": "fad32ee0999483cbf46400ab7cc7e3b00ea1dea12e1d797535ddf43b54b77c3a",
+      "obligation:answerIsUnique": "15ffcf4f5afc729b0023e734d98dc07b171ee297b85a44eca31cba34444ad849",
+      "obligation:oneInputIsNeeded": "217b317004c3d86af582429dc48ea5b66fbf058e5df4796544cc1e9bade88f11",
+      "obligation:bothOrdersAreNeeded": "dca6e49f25746b387106594b3cd90870d4ad776e20e1ec57788e7dbce7542bde"
+     }
+    }
+   }
+  }
+ }
+}

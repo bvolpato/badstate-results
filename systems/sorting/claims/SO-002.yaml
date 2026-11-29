@@ -1,0 +1,22 @@
+id: SO-002
+title: The array merge sort is correct and stable
+statement: >-
+  For every array of up to 7 elements with 3 different keys, the Python program returns the keys in
+  order, keeps every element, and keeps the original order of elements with equal keys.
+kind: invariant
+origin: stated
+why: The Lean proof is about a model. This check runs a real program with indexes and a buffer.
+depends_on: [SO-001]
+checks:
+  - id: exhaustive
+    title: Every array in the bounds
+    engine: python
+    subject: code
+    bounds: All arrays of 0 to 7 elements with keys 0, 1, and 2. That is 3,280 arrays.
+    config:
+      script: harness/check_sort.py
+      extra: [harness/merge_sort.py]
+      constants: {variant: main, length: 7, keys: 3}
+    controls:
+      - {id: unstable, title: "The merge prefers the right side on a tie", set: {constants: {variant: unstable}}}
+      - {id: loses, title: "The merge stops when one side ends", set: {constants: {variant: loses}}}

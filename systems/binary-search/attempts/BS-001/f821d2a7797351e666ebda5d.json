@@ -1,0 +1,45 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "f821d2a7797351e666ebda5d",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "831289fca74d51f1d043a2bccfb7bdeb46f65f8b1cd7da12f9ab8637b5c1f50a",
+  "BadstateFinal.lean": "21000ba3618d031408e9b268d26cd3ee5803b647aab2fab9d0ca8d7902299b80",
+  "BinarySearch/Controls.lean": "49839ef9fb7deeef6c80040d4db691b183c2f07aa69b89835cdf46d9521549a2",
+  "BinarySearch/Correct.lean": "ad7f5ecee8ab38e8156b5be0d595f80180a40b40b909b557a6b7ce4a2a04c73c",
+  "BinarySearch/FoundIsRight.lean": "efdef4d4283a280cebd80e90736efc501b1601a6aa4521ff0d2912c0bd4ac85c",
+  "BinarySearch/MidInside.lean": "d2e5ea40cd0025ca3199201ea1bc5a6bd981774831836849c1ac32c244f9c161",
+  "BinarySearch/MissMeansAbsent.lean": "40e239730ba429a471aa7f716bd99ceac1254d80b3b9aaf08fab2e833a945278",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "959a543179c7b9e4857f608acaea4f48e9cc06f8b135e0c353b6c25dc0afd028",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 6
+  },
+  "strength": "proved",
+  "summary": "Lean proved 4 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 9736
+}

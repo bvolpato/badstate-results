@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "435525d3c54ac91608ce653d",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "c5ac448b855b264e60726b54033691c7cbb53b3acac13ab425aab4c221e41cda",
+  "BinarySearch/Correct.lean": "ad7f5ecee8ab38e8156b5be0d595f80180a40b40b909b557a6b7ce4a2a04c73c",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "5acb677703962096826d60667c2aa87ffac4ccb8cc401dfe26b13382944d9e45",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/BinarySearch/Correct.lean",
+   "id": "correct",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.Correct",
+   "type": "BinarySearch.FoundIsRight → BinarySearch.MissMeansAbsent → BinarySearch.Correct",
+   "uses": [
+    "foundIsRight",
+    "missMeansAbsent"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:correct",
+ "wall_ms": 8833
+}

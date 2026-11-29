@@ -1,0 +1,45 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "56ee9209881759bbd9a1922b",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "1ea0d03a4fe22d5c3259888f6bbe9141b6fbcd62c425096441cfdce12f16c65b",
+  "BadstateFinal.lean": "e0f6117f49a4c7764cdc705df0b9e0a98c2567f6920dd856b5f341d38579598f",
+  "Sorting/Controls.lean": "fb95db95f76350afde99e18d8b1b55be03c7de1f893d89343ca75b7a98b03301",
+  "Sorting/Correct.lean": "0601d7a2c4d1c3f5cc163a33350b5f334ed25880e46b88832afc59ed4d3f2381",
+  "Sorting/MergeKeepsAll.lean": "3a30e80bc612980b8980236a3f63aa50006f281ae406660bc423252d984f8d3a",
+  "Sorting/MergeKeepsOrder.lean": "9f97a454d086dbccd11c28081d8d3ae178620aa816d0cebf003b52c4e9368494",
+  "Sorting/SortKeepsAll.lean": "06bad5357cbd75394545a548a01f8685368184c137544dc59d83b1bc8e9570e1",
+  "Sorting/SortOrders.lean": "8f18a26641ab88d49c892c1283e4da997895f3b486d8e0c100b9b86db34199e3",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "df7403c297c7a5fb3b61c6d3d1e4f01dd6b2926986a3f490f39196bee41c8cd5",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 7
+  },
+  "strength": "proved",
+  "summary": "Lean proved 5 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 8644
+}

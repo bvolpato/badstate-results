@@ -1,0 +1,33 @@
+id: SQ-003
+title: Old indexes are safe for every capacity
+statement: >-
+  For every capacity above zero and every number of items, if each thread knows only an old value of
+  the other counter that never goes back, the producer never writes a slot that is in use, and the
+  consumer receives item 0, item 1, and so on, with no gap, no repeat, and no change.
+kind: invariant
+origin: hypothesis
+why: >-
+  The model checks cover a few sizes. This proof covers all sizes. It explains why the queue works:
+  an old value is only ever too careful.
+depends_on: [SQ-001]
+checks:
+  - id: lean
+    title: Lean proof for every capacity
+    engine: lean
+    subject: model
+    bounds: None. The proof covers every capacity, every number of items, and every schedule.
+    assumptions:
+      - A counter that a thread loads is never ahead of the truth and never goes back.
+      - A counter never overflows. A 64-bit counter needs centuries for that.
+      - A published slot is fully visible. SQ-001 shows which orderings give both facts.
+    config:
+      root: proofs
+      spec: proofs/Spsc/Spec.lean
+      obligations:
+        - {id: indexesAreSafe, statement: Spsc.IndexesAreSafe, file: proofs/Spsc/IndexesAreSafe.lean, theorem: Spsc.indexesAreSafe}
+        - {id: slotsDoNotCollide, statement: Spsc.SlotsDoNotCollide, file: proofs/Spsc/SlotsDoNotCollide.lean, theorem: Spsc.slotsDoNotCollide}
+        - {id: noOverwrite, statement: Spsc.NoOverwrite, uses: [indexesAreSafe, slotsDoNotCollide], file: proofs/Spsc/NoOverwrite.lean, theorem: Spsc.noOverwrite}
+        - {id: slotsHoldItems, statement: Spsc.SlotsHoldItems, uses: [indexesAreSafe, slotsDoNotCollide], file: proofs/Spsc/SlotsHoldItems.lean, theorem: Spsc.slotsHoldItems}
+        - {id: received, statement: Spsc.Received, uses: [indexesAreSafe, slotsHoldItems], file: proofs/Spsc/Received.lean, theorem: Spsc.received}
+        - {id: fifo, statement: Spsc.Fifo, uses: [received], file: proofs/Spsc/Fifo.lean, theorem: Spsc.fifo}
+        - {id: offByOneIsCaught, statement: Spsc.OffByOneIsCaught, file: proofs/Spsc/Controls.lean, theorem: Spsc.offByOneIsCaught, control: true}

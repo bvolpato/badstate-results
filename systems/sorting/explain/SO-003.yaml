@@ -1,0 +1,15 @@
+claim: SO-003
+author: the agent that built this system
+summary:
+- text: Any two lists that are in order and are permutations of one input are the same list.
+  refs:
+  - obligation:lean/answerIsUnique
+- text: Both conditions are needed. Two controls prove that each one alone allows two answers.
+  refs:
+  - obligation:lean/oneInputIsNeeded
+  - obligation:lean/bothOrdersAreNeeded
+- text: 'This makes comparison tests safe: a fast sort is correct exactly when it equals a slow correct
+    sort.'
+  refs:
+  - check:lean
+next: []

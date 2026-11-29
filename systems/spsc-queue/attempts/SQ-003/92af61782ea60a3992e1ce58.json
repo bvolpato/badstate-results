@@ -1,0 +1,46 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "92af61782ea60a3992e1ce58",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "w1",
+ "inputs": {
+  "BadstateAudit.lean": "143aebb44c428dd9f0e33cadb4882b92f291cd26a7e3b67167c16ab6b25cf87a",
+  "BadstateFinal.lean": "b59c2d5c47d8886b1620714c90afd49d127d4ad51cf602f839269964b8a10e31",
+  "Spsc/Controls.lean": "c9ee03ef75cca16fe64c4b9d2d3e08d91bfb7c0fde3496601cd42fd3f28cb5ec",
+  "Spsc/Fifo.lean": "76c801fe5c921a64f985fba2fabd0ac5ecba8cdeea6d1d6300e1f91418bc9ae3",
+  "Spsc/IndexesAreSafe.lean": "59fe5ab205cec379deea67374cedb6f6da39fdf78fc77d0e45770acd9199e040",
+  "Spsc/NoOverwrite.lean": "bdcfa149cb861a3948e433ef60e6d09198b83ed7500ca753baaa573a03dd648c",
+  "Spsc/Received.lean": "58f88fea5ab124e059f19f5eea10b8b0edcf2a23e10766a0d5611c5506e29063",
+  "Spsc/SlotsDoNotCollide.lean": "c55ad52d87092687b3fc094588d25f3571d00eb4f4e5953d31669045f45e4ac3",
+  "Spsc/SlotsHoldItems.lean": "23268dd3e7a34491288387d225086f647ecf9d5742c5f1b60d93be34ce00e1a6",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "9782dd3ef9284da333f436bf626161f28db286e47420f8d71c0266816c1f1906",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 7
+  },
+  "strength": "proved",
+  "summary": "Lean proved 6 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 10231
+}

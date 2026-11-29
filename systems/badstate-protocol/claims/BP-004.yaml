@@ -1,0 +1,43 @@
+id: BP-004
+title: Two results of one job come from two hosts
+statement: If the queue holds two results of one job, the results come from two different hosts.
+kind: assumption
+origin: hypothesis
+why: >-
+  It was a part of the first version of BP-001, and it is false. A host that looked lost can return
+  with a late result after the same host ran the job again. The code is safe because it counts
+  different hosts and not results. A change that counts results would accept one host as two.
+depends_on: [BP-001]
+checks:
+  - id: tlc
+    title: A late result from a lost host
+    engine: tlc
+    subject: model
+    expect: refuted
+    bounds: 1 job, 2 hosts, 2 confirmations, 4 attempts, and 2 faults of any kind.
+    config:
+      module: models/Protocol.tla
+      extra: [models/Rules.tla]
+      constants: {Jobs: [j1], Hosts: [h1, h2], MaxAttempts: 4, MaxCrashes: 2, MaxFailures: 3, Confirm: 2, ACK_EARLY: false, RECORD_TWICE: false, FORGET_RECORDED: false, FORGET_DEAD: false, FAIL_RUNNING: false, LEASE_MORE: false, ASK_ONCE: false, DEATH_IS_A_GUESS: false}
+      invariants: [HostsDiffer]
+      view: View
+    controls:
+      - {id: no-fault, title: "Without any fault, it holds", expect: holds, set: {constants: {MaxCrashes: 0}}}
+    narrate:
+      Lease: "The queue gives attempt {act.attempt} to a host."
+      Submit: "The worker starts attempt {act.attempt}."
+      Start: "The queue notes that attempt {act.attempt} runs."
+      Finish: "The host finishes attempt {act.attempt}. The result is in its files."
+      Die: "The runner of attempt {act.attempt} dies without a result."
+      Fetch: "The controller copies the result of attempt {act.attempt} into memory."
+      Record: "The queue stores the result of attempt {act.attempt}."
+      Fail: "The worker reports that the runner of attempt {act.attempt} is dead. The queue marks it as failed."
+      Error: "The worker answers with an error. The queue gives up attempt {act.attempt}."
+      Delete: "The worker deletes the files of attempt {act.attempt}."
+      Ack: "The queue notes that the files of attempt {act.attempt} are gone."
+      GiveUp: "The host does not answer. The queue marks attempt {act.attempt} as lost."
+      Crash: "The controller stops. Its memory is gone."
+      DieLate: "The runner of attempt {act.attempt} dies right after it wrote its result."
+      Drop: "The worker does not answer the request to delete attempt {act.attempt}."
+      Ask: "The controller asks the worker again what it has."
+      Restart: "A new controller asks each worker what it has."

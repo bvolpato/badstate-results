@@ -1,0 +1,15 @@
+claim: SO-002
+author: the agent that built this system
+summary:
+- text: The Lean proof is about lists. This check runs a real program with indexes and a shared buffer
+    on all 3,280 small arrays.
+  refs:
+  - cell:exhaustive/main
+- text: 'It also checks stability: equal keys keep their order. A merge that prefers the right side fails
+    on the array [0, 0].'
+  refs:
+  - cell:exhaustive/control:unstable
+- text: A merge that stops too early fails on the array [1, 0].
+  refs:
+  - cell:exhaustive/control:loses
+next: []

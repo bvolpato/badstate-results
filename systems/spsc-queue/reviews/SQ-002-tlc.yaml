@@ -1,0 +1,8 @@
+claim: SQ-002
+check: tlc
+digest: 8af78c64c66dec659f64dcb3e7d4f5d3a0d9ed386843a04f67da2ff9ee68b8cf
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: Fifo and Capacity state the order and the limit, and the bounds say that this is safety only. The
+  new control breaks Capacity, and the other two break Fifo.

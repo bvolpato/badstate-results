@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "66709ca90f9254ccc16d679c",
+ "check": "lean",
+ "claim": "BS-002",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "2ce7e3ceda6cc0a054f4a41e8ee22a1b6ca807295883256eab81a5064614890d",
+  "BinarySearch/SlowSearch.lean": "b5e1ca25367a5fe46a623cbfc7ffee2bb0f9ff38819b808e1aced295e368ab8e",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "6cf80cf7bcfb453dc1d26f2b4d84156e9af324609d0165b5a712c912c8621f6a",
+ "max_rss_mb": 1284,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/BinarySearch/SlowSearch.lean",
+   "id": "slowSearchIsCaught",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.SlowSearchIsCaught",
+   "type": "BinarySearch.SlowSearchIsCaught",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:slowSearchIsCaught",
+ "wall_ms": 6948
+}

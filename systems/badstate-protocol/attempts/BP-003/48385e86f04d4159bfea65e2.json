@@ -1,0 +1,132 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "48385e86f04d4159bfea65e2",
+ "check": "trace",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "w1",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "01616cccc90ffa50316d3a7c78fc070d74754435e34236770f59706c5b07246e"
+ },
+ "job_id": "e8e263e3b7bb47a8c1825b78d0d258f36d42e775fc2f8618f9cbc6f3aa4e5122",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 192,
+   "distinct": 192,
+   "states": 192
+  },
+  "strength": "sampled",
+  "summary": "The model forbids an event of the log.",
+  "trace": {
+   "actors": [
+    "local",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6"
+   ],
+   "steps": [
+    {
+     "action": "Lease",
+     "actor": "w1",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "event": 184
+     },
+     "text": "Event 184 of the log: Lease by w1."
+    },
+    {
+     "action": "Lease",
+     "actor": "w6",
+     "changed": [],
+     "index": 2,
+     "state": {
+      "event": 185
+     },
+     "text": "Event 185 of the log: Lease by w6."
+    },
+    {
+     "action": "Lease",
+     "actor": "w4",
+     "changed": [],
+     "index": 3,
+     "state": {
+      "event": 186
+     },
+     "text": "Event 186 of the log: Lease by w4."
+    },
+    {
+     "action": "Lease",
+     "actor": "w2",
+     "changed": [],
+     "index": 4,
+     "state": {
+      "event": 187
+     },
+     "text": "Event 187 of the log: Lease by w2."
+    },
+    {
+     "action": "Lease",
+     "actor": "w5",
+     "changed": [],
+     "index": 5,
+     "state": {
+      "event": 188
+     },
+     "text": "Event 188 of the log: Lease by w5."
+    },
+    {
+     "action": "Lease",
+     "actor": "w3",
+     "changed": [],
+     "index": 6,
+     "state": {
+      "event": 189
+     },
+     "text": "Event 189 of the log: Lease by w3."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 7,
+     "state": {
+      "event": 190
+     },
+     "text": "Event 190 of the log: Start by local."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 8,
+     "state": {
+      "event": 191
+     },
+     "text": "Event 191 of the log: Start by local."
+    }
+   ],
+   "violated": "Deadlock"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:no-lease",
+ "wall_ms": 2138
+}

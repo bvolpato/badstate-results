@@ -1,0 +1,10 @@
+claim: BP-002
+check: tlc
+digest: 6d619c5db24849b32d63bb9cbca4e33ec3804374c382152bd44e0c63a83f329f
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: Ask and Drop follow the controller, the failure limit is reachable with the two faults, and each
+  control breaks the property that it names. The worker and the controller agree with the new assumption
+  about deletions. A deletion that can never succeed is outside the sentence, because then a step waits
+  without end.

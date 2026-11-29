@@ -1,0 +1,57 @@
+id: SQ-001
+title: Exactly four orderings are needed
+statement: >-
+  The queue is free of data races if and only if the producer loads head with Acquire and stores
+  tail with Release, and the consumer loads tail with Acquire and stores head with Release. The two
+  loads of a thread's own counter can be Relaxed.
+kind: invariant
+origin: hypothesis
+why: >-
+  Every stronger choice costs time, and every weaker choice is a data race. This claim is exact:
+  it names the safe choices and refutes all others.
+anchors:
+  - {file: loom/src/queue.rs, lines: "44-66"}
+checks:
+  - id: tlc
+    title: Weak-memory model, all 64 choices
+    engine: tlc
+    subject: model
+    bounds: 2 slots and 3 items, so one slot is used twice. All schedules and all allowed loads.
+    assumptions:
+      - The memory model is release-acquire with relaxed accesses. It does not include load buffering.
+      - One producer and one consumer.
+      - A thread always reads its own last store. The two own loads therefore have no effect in the model, and only the Loom check tests them.
+    config: &tlc
+      module: models/Spsc.tla
+      constants: {N: 2, K: 3, SLACK: 0}
+      invariants: [NoRace]
+      view: View
+    matrix: &matrix
+      push_load_tail: [Relaxed, Acquire]
+      push_load_head: [Relaxed, Acquire]
+      push_store_tail: [Relaxed, Release]
+      pop_load_head: [Relaxed, Acquire]
+      pop_load_tail: [Relaxed, Acquire]
+      pop_store_head: [Relaxed, Release]
+    safe_when: &safe {push_load_head: Acquire, push_store_tail: Release, pop_load_tail: Acquire, pop_store_head: Release}
+    narrate: &narrate
+      PushLoadHead: "The producer loads head and sees {act.val} freed slots."
+      PushWrite: "The producer writes item {act.val} into slot {act.slot}."
+      PushStoreTail: "The producer stores tail = {act.val}. This announces the item."
+      PopLoadTail: "The consumer loads tail and sees {act.val} published items."
+      PopRead: "The consumer reads slot {act.slot} and receives {act.val}. {race}"
+      PopStoreHead: "The consumer stores head = {act.val}. This announces a free slot."
+  - id: loom
+    title: The Rust code under Loom, all 64 choices
+    engine: cargo
+    subject: code
+    bounds: 2 slots and 3 items. All schedules and all allowed loads that Loom models.
+    assumptions:
+      - Loom does not model load buffering, and treats SeqCst loads as Acquire.
+      - One producer and one consumer.
+    config:
+      crate: loom
+      target: bin:spsc_loom
+      constants: {N: 2, K: 3}
+    matrix: *matrix
+    safe_when: *safe

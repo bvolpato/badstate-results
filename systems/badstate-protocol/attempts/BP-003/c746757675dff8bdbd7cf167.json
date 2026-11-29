@@ -1,0 +1,132 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "c746757675dff8bdbd7cf167",
+ "check": "trace",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "w1",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "aa81dd64992d6a7379911ecac27db6da1d10e62d7e59459a5b9fac270667bec5"
+ },
+ "job_id": "1bd3adc46ed579f2b9ea4712e2232b217157f3637af433f68e1a332a28aea7c5",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 234,
+   "distinct": 234,
+   "states": 234
+  },
+  "strength": "sampled",
+  "summary": "The model forbids an event of the log.",
+  "trace": {
+   "actors": [
+    "local",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6"
+   ],
+   "steps": [
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "event": 226
+     },
+     "text": "Event 226 of the log: Start by local."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 2,
+     "state": {
+      "event": 227
+     },
+     "text": "Event 227 of the log: Start by local."
+    },
+    {
+     "action": "Record",
+     "actor": "w6",
+     "changed": [],
+     "index": 3,
+     "state": {
+      "event": 228
+     },
+     "text": "Event 228 of the log: Record by w6."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 4,
+     "state": {
+      "event": 229
+     },
+     "text": "Event 229 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 5,
+     "state": {
+      "event": 230
+     },
+     "text": "Event 230 of the log: Start by w1."
+    },
+    {
+     "action": "Ack",
+     "actor": "w6",
+     "changed": [],
+     "index": 6,
+     "state": {
+      "event": 231
+     },
+     "text": "Event 231 of the log: Ack by w6."
+    },
+    {
+     "action": "Lease",
+     "actor": "w6",
+     "changed": [],
+     "index": 7,
+     "state": {
+      "event": 232
+     },
+     "text": "Event 232 of the log: Lease by w6."
+    },
+    {
+     "action": "Record",
+     "actor": "local",
+     "changed": [],
+     "index": 8,
+     "state": {
+      "event": 233
+     },
+     "text": "Event 233 of the log: Record by local."
+    }
+   ],
+   "violated": "Deadlock"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:double-record",
+ "wall_ms": 2241
+}

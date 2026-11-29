@@ -1,0 +1,128 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "fe206b1182c46a273751ac6d",
+ "check": "crash",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "local",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "aeb5cec81084e209376a59d78bd6f466e165f2ae754becd377dd600b37eb1bc7"
+ },
+ "job_id": "62a93615c683f1d25985b6d4cd3b3705ca127a2abcdd8c5bb738204652f579ba",
+ "max_rss_mb": 172,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 156,
+   "distinct": 156,
+   "states": 156
+  },
+  "strength": "sampled",
+  "summary": "The model forbids an event of the log.",
+  "trace": {
+   "actors": [
+    "local",
+    "w1",
+    "w4"
+   ],
+   "steps": [
+    {
+     "action": "Lease",
+     "actor": "w1",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "event": 148
+     },
+     "text": "Event 148 of the log: Lease by w1."
+    },
+    {
+     "action": "Lease",
+     "actor": "w1",
+     "changed": [],
+     "index": 2,
+     "state": {
+      "event": 149
+     },
+     "text": "Event 149 of the log: Lease by w1."
+    },
+    {
+     "action": "Lease",
+     "actor": "w1",
+     "changed": [],
+     "index": 3,
+     "state": {
+      "event": 150
+     },
+     "text": "Event 150 of the log: Lease by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w4",
+     "changed": [],
+     "index": 4,
+     "state": {
+      "event": 151
+     },
+     "text": "Event 151 of the log: Start by w4."
+    },
+    {
+     "action": "Record",
+     "actor": "local",
+     "changed": [],
+     "index": 5,
+     "state": {
+      "event": 152
+     },
+     "text": "Event 152 of the log: Record by local."
+    },
+    {
+     "action": "Ack",
+     "actor": "local",
+     "changed": [],
+     "index": 6,
+     "state": {
+      "event": 153
+     },
+     "text": "Event 153 of the log: Ack by local."
+    },
+    {
+     "action": "Lease",
+     "actor": "local",
+     "changed": [],
+     "index": 7,
+     "state": {
+      "event": 154
+     },
+     "text": "Event 154 of the log: Lease by local."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 8,
+     "state": {
+      "event": 155
+     },
+     "text": "Event 155 of the log: Start by local."
+    }
+   ],
+   "violated": "Deadlock"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:early-ack",
+ "wall_ms": 1171
+}

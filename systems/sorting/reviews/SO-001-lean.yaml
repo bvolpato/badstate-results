@@ -1,0 +1,8 @@
+claim: SO-001
+check: lean
+digest: 853fac550c443fd2fe3957dc85dc87540ef2d4a59bfe7becddecced789b4140c
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: Correct states order and permutation for every list of integers without hypotheses. The new statements
+  in the specification are controls of SO-003 and do not change it.

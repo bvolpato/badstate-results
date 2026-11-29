@@ -1,0 +1,33 @@
+claim: BP-001
+author: the agent that built this system
+summary:
+- text: The protocol model covers a controller that stops, a runner that dies, a host that disappears
+    and returns, and a worker that answers with an error.
+  refs:
+  - check:tlc
+- text: An independent reader found a real fault in the first controller. One worker error marked every
+    attempt of the host as failed.
+  refs:
+  - step:tlc/control:fail-running#4
+- text: The worker then deleted an attempt that still ran. The model now has this step, and a regression
+    test fails on the old code.
+  refs:
+  - step:tlc/control:fail-running#5
+- text: A second reading found a smaller gap. A runner could die between two writes, with its result on
+    disk, and the worker reported a death without a look at the result.
+  refs:
+  - step:tlc/control:death-is-a-guess#4
+  - step:tlc/control:death-is-a-guess#6
+- text: If the worker deletes files before the controller records the result, a crash loses the result.
+  refs:
+  - cell:tlc/control:ack-early
+- text: If the queue accepts a result twice, one run counts as two.
+  refs:
+  - cell:tlc/control:record-twice
+- text: If a lease does not count attempts in progress, a job goes to too many hosts.
+  refs:
+  - cell:tlc/control:lease-more
+- text: The rules in this model are the rules that logs of the real queue follow.
+  refs:
+  - claim:BP-003
+next: []

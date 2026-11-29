@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "7231e8f7da81336f637ae526",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "8869972f0bca3417e00716ff8fb7d6158cc78aa3c786024a5b12a364228192fb",
+  "BinarySearch/MissMeansAbsent.lean": "40e239730ba429a471aa7f716bd99ceac1254d80b3b9aaf08fab2e833a945278",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "60b89dbfd6eee2a333ef081bf6342e32c9c5db5b4f369a041a893433e6097d5c",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/BinarySearch/MissMeansAbsent.lean",
+   "id": "missMeansAbsent",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.MissMeansAbsent",
+   "type": "BinarySearch.MidInside → BinarySearch.MissMeansAbsent",
+   "uses": [
+    "midInside"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:missMeansAbsent",
+ "wall_ms": 6336
+}

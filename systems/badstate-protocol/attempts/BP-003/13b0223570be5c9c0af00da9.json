@@ -1,0 +1,132 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "13b0223570be5c9c0af00da9",
+ "check": "trace",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "w1",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "8c268a51097d8834eccdb2233a504d9150a15d059ac61202ca0b3dc5acc0aa50"
+ },
+ "job_id": "c168c04b2a284c7f9be87a9ac9c9882c4745c75c879354860b5ce6c22e918375",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 219,
+   "distinct": 219,
+   "states": 219
+  },
+  "strength": "sampled",
+  "summary": "The model forbids an event of the log.",
+  "trace": {
+   "actors": [
+    "local",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6"
+   ],
+   "steps": [
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "event": 211
+     },
+     "text": "Event 211 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 2,
+     "state": {
+      "event": 212
+     },
+     "text": "Event 212 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 3,
+     "state": {
+      "event": 213
+     },
+     "text": "Event 213 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 4,
+     "state": {
+      "event": 214
+     },
+     "text": "Event 214 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "w1",
+     "changed": [],
+     "index": 5,
+     "state": {
+      "event": 215
+     },
+     "text": "Event 215 of the log: Start by w1."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 6,
+     "state": {
+      "event": 216
+     },
+     "text": "Event 216 of the log: Start by local."
+    },
+    {
+     "action": "Start",
+     "actor": "local",
+     "changed": [],
+     "index": 7,
+     "state": {
+      "event": 217
+     },
+     "text": "Event 217 of the log: Start by local."
+    },
+    {
+     "action": "Record",
+     "actor": "local",
+     "changed": [],
+     "index": 8,
+     "state": {
+      "event": 218
+     },
+     "text": "Event 218 of the log: Record by local."
+    }
+   ],
+   "violated": "Deadlock"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:early-ack",
+ "wall_ms": 2139
+}

@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "eb32b5344252d9f93a445d8c",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "f5aedfd09e834f8339426ae624939016a53a174c76a65f20a7e6e61496874dfd",
+  "Sorting/MergeKeepsAll.lean": "3a30e80bc612980b8980236a3f63aa50006f281ae406660bc423252d984f8d3a",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "9463278dd0678e5bd1a9725aafe229921e11d3beeac90866e049b3bfa1300348",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Sorting/MergeKeepsAll.lean",
+   "id": "mergeKeepsAll",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.MergeKeepsAll",
+   "type": "Sorting.MergeKeepsAll",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:mergeKeepsAll",
+ "wall_ms": 5075
+}

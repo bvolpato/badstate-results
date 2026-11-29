@@ -1,0 +1,128 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "eee202e16383000020ce2670",
+ "check": "crash",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "w1",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "06c6d9a31ebe5b2022f349d46c5eb901aec7e125611da69abe06881a4dbfb9f8"
+ },
+ "job_id": "d0b63d351c5781d011d983081656ea1a1030ae9911aaea6c60d1d6be27abc41c",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 100,
+   "distinct": 100,
+   "states": 100
+  },
+  "strength": "sampled",
+  "summary": "The model forbids an event of the log.",
+  "trace": {
+   "actors": [
+    "local",
+    "w1",
+    "w4"
+   ],
+   "steps": [
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "event": 92
+     },
+     "text": "Event 92 of the log: Record by w1."
+    },
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 2,
+     "state": {
+      "event": 93
+     },
+     "text": "Event 93 of the log: Record by w1."
+    },
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 3,
+     "state": {
+      "event": 94
+     },
+     "text": "Event 94 of the log: Record by w1."
+    },
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 4,
+     "state": {
+      "event": 95
+     },
+     "text": "Event 95 of the log: Record by w1."
+    },
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 5,
+     "state": {
+      "event": 96
+     },
+     "text": "Event 96 of the log: Record by w1."
+    },
+    {
+     "action": "Record",
+     "actor": "w1",
+     "changed": [],
+     "index": 6,
+     "state": {
+      "event": 97
+     },
+     "text": "Event 97 of the log: Record by w1."
+    },
+    {
+     "action": "Lose",
+     "actor": "w1",
+     "changed": [],
+     "index": 7,
+     "state": {
+      "event": 98
+     },
+     "text": "Event 98 of the log: Lose by w1."
+    },
+    {
+     "action": "Fail",
+     "actor": "local",
+     "changed": [],
+     "index": 8,
+     "state": {
+      "event": 99
+     },
+     "text": "Event 99 of the log: Fail by local."
+    }
+   ],
+   "violated": "Deadlock"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:failed-twice",
+ "wall_ms": 1997
+}

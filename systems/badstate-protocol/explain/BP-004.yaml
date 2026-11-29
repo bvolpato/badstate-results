@@ -1,0 +1,14 @@
+claim: BP-004
+author: the agent that built this system
+summary:
+- text: This was our own assumption, and it is false. A host that looked lost can return with a late result
+    after it ran the job again.
+  refs:
+  - step:tlc/main#5
+  - step:tlc/main#6
+  - step:tlc/main#13
+- text: The code is safe because it counts different hosts and not results. The claim stays here as a
+    warning for a later change.
+  refs:
+  - cell:tlc/control:no-fault
+next: []

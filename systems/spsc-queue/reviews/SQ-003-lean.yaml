@@ -1,0 +1,8 @@
+claim: SQ-003
+check: lean
+digest: 01c11a33632b302a06a0e3f3547e864f78864466f0609cd8bd965009f129187e
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: Received fixes the output to every item before head and the one in work, which matches no gap,
+  no repeat, and no change. NoOverwrite covers the slot in use, and the overflow assumption is listed.

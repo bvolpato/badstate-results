@@ -1,0 +1,22 @@
+claim: SQ-003
+author: the agent that built this system
+summary:
+- text: 'A thread can know an old value of the other counter. The proof shows why this is safe: an old
+    value is only ever too careful.'
+  refs:
+  - obligation:lean/indexesAreSafe
+- text: The producer sees at most as much room as there is. Two items in the queue at one time never share
+    a slot, so it never writes over an item.
+  refs:
+  - obligation:lean/slotsDoNotCollide
+  - obligation:lean/noOverwrite
+- text: Each published item is in its slot, so the consumer receives 0, 1, 2, and so on, and skips nothing.
+    This holds for every capacity and every number of items.
+  refs:
+  - obligation:lean/slotsHoldItems
+  - obligation:lean/received
+- text: The control replaces `<` with `<=` in the test for room. The proof then finds a run that delivers
+    a wrong item.
+  refs:
+  - obligation:lean/offByOneIsCaught
+next: []

@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "10e3362fcb1350266d725341",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w1",
+ "inputs": {
+  "BadstateAudit.lean": "15de2d4c3de785e19c6a84e909a6d3f79c7b25af399bec5b21b1a91332be7b83",
+  "Sorting/Correct.lean": "0601d7a2c4d1c3f5cc163a33350b5f334ed25880e46b88832afc59ed4d3f2381",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "17377b97ab36ac2222b8902bd59da28a9599cb37f835027089b8f24088521df7",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Sorting/Correct.lean",
+   "id": "correct",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.Correct",
+   "type": "Sorting.SortOrders → Sorting.SortKeepsAll → Sorting.Correct",
+   "uses": [
+    "sortOrders",
+    "sortKeepsAll"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:correct",
+ "wall_ms": 6342
+}

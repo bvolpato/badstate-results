@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "a43d7299b9cb6d46728767d1",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "72a36cbfb54642ab428b263ec25dc26214f177f5c0de407592531ce04c4994b6",
+  "Spsc/Received.lean": "58f88fea5ab124e059f19f5eea10b8b0edcf2a23e10766a0d5611c5506e29063",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "06a1c7a48dd5159d97d1ec667524ad80c679fd9b4013d0ebafe38356533954e0",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Spsc/Received.lean",
+   "id": "received",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.Received",
+   "type": "Spsc.IndexesAreSafe → Spsc.SlotsHoldItems → Spsc.Received",
+   "uses": [
+    "indexesAreSafe",
+    "slotsHoldItems"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:received",
+ "wall_ms": 4928
+}

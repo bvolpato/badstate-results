@@ -1,0 +1,8 @@
+claim: SO-003
+check: lean
+digest: d0e69f1b48977bc6601e9d482c19e767b944cb426265e2c20d27770b98bedd45
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: AnswerIsUnique is the sentence for lists of integers, and SO-001 shows that its hypotheses can
+  be true. The two controls show that it needs one common input and the order of both lists.

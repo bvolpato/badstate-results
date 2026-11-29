@@ -1,0 +1,52 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "c97df47e48f3450f6d23736e",
+ "check": "lean",
+ "claim": "SO-003",
+ "engine": "lean",
+ "host": "w1",
+ "inputs": {
+  "BadstateAudit.lean": "a521c0f853e81efaed816789e5dcf895bf0d397cb54dc3f8b87c26457c62c811",
+  "Sorting/AnswerIsUnique.lean": "a188a8e97d034ddcb27c3bc749e25944cda1f025d054ffcfb5e8e00fdb9864c7",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "15ffcf4f5afc729b0023e734d98dc07b171ee297b85a44eca31cba34444ad849",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Sorting/AnswerIsUnique.lean",
+   "id": "answerIsUnique",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.AnswerIsUnique",
+   "type": "Sorting.AnswerIsUnique",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:answerIsUnique",
+ "wall_ms": 5445
+}

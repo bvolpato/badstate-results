@@ -1,0 +1,57 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "6e4a6f24e79a12c52978d849",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "b3b708ef3535e69e83a310306d6751a31def8f0c2f1f4c4e69206a20cec044c2",
+  "Spsc/NoOverwrite.lean": "bdcfa149cb861a3948e433ef60e6d09198b83ed7500ca753baaa573a03dd648c",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "99ba154635ba5b91b754c7dcef0fc3608df66604a5fa034640e1ab366324c5e3",
+ "max_rss_mb": 1284,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Spsc/NoOverwrite.lean",
+   "id": "noOverwrite",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.NoOverwrite",
+   "type": "Spsc.IndexesAreSafe → Spsc.SlotsDoNotCollide → Spsc.NoOverwrite",
+   "uses": [
+    "indexesAreSafe",
+    "slotsDoNotCollide"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:noOverwrite",
+ "wall_ms": 14464
+}

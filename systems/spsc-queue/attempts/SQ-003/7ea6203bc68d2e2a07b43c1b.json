@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "7ea6203bc68d2e2a07b43c1b",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "8657e3dd3973291698eaecb14f30d54d20de4ae802e6fc83002c0d9e0a718d2b",
+  "Spsc/Fifo.lean": "76c801fe5c921a64f985fba2fabd0ac5ecba8cdeea6d1d6300e1f91418bc9ae3",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "55ce5801d94009ae3d6bf4aedadf37acba9ce5e6271d5615f4e3f3d31f840026",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Spsc/Fifo.lean",
+   "id": "fifo",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.Fifo",
+   "type": "Spsc.Received → Spsc.Fifo",
+   "uses": [
+    "received"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:fifo",
+ "wall_ms": 19892
+}

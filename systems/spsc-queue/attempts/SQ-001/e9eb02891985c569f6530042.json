@@ -1,0 +1,36 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "e9eb02891985c569f6530042",
+ "check": "tlc",
+ "claim": "SQ-001",
+ "engine": "tlc",
+ "host": "local",
+ "inputs": {
+  "Spsc.cfg": "d4ce0b09bb11576dfb8cd0a05fb4ba8f11b8fb3287d8f16a2d37975faff2853a",
+  "Spsc.tla": "5a6b389d60014c3defe94ba62a5bf5ebf9addd02777b58a11c90d94029b9fbf7"
+ },
+ "job_id": "cd03fa62179a881a456c3b7faeb96f52326c4f3b5a25eb82962687ecf5f70e09",
+ "max_rss_mb": 112,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 19,
+   "distinct": 115,
+   "states": 205
+  },
+  "strength": "bounded",
+  "summary": "TLC explored all 115 states in the bounds.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "push_load_tail=Acquire,push_load_head=Acquire,push_store_tail=Release,pop_load_head=Relaxed,pop_load_tail=Acquire,pop_store_head=Release",
+ "wall_ms": 832
+}

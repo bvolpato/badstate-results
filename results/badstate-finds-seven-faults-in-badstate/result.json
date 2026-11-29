@@ -1,0 +1,104 @@
+{
+ "title": "badstate finds seven faults in badstate",
+ "headline": "A TLA+ model of the job protocol, and an independent reader of that model, found seven faults in the first versions of the controller and the worker.",
+ "kind": "self-check",
+ "date": "2026-11-28",
+ "claims": [
+  "badstate-protocol/BP-001",
+  "badstate-protocol/BP-002",
+  "badstate-protocol/BP-003",
+  "badstate-protocol/BP-004"
+ ],
+ "limits": "The model has 1 job, 2 or 3 hosts, 4 attempts, and 2 faults. Five of the seven faults are controls of the model. The signal and the failed deletion are covered by tests and by assumptions. Three small gaps are known. A directory that nobody can list blocks the deletion of its attempt. Such an attempt keeps its host active. A run can return early after it lost a host, with a job left open. The program and its tests are not public yet.",
+ "digest": "6cbbd3a8f00cbc935485f70138c21e6b3ebbf8f0f079cd3816ff7ad9a670acd8",
+ "evidence": {
+  "badstate-protocol/BP-001": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "Each result enters the queue at most once, a worker deletes no running attempt and no result that the queue does not have, and the queue never counts a job as active on more hosts than it needs.",
+   "checks": {
+    "tlc": {
+     "verdict": "holds",
+     "strength": "bounded",
+     "subject": "validated-model",
+     "statement_digest": "ab686073e5bae372f6232ed660c3a4e281c81c3dd3b643d3eee4c1d4b3349f00",
+     "jobs": {
+      "main": "284d3b218c14f8d374e646c3e7b5fc1e3ea3234b175d1bb8fed191121be63ce9",
+      "control:ack-early": "b8f67acef11825ad576e4f897d5c0e48894a711c4c0db26854000ad8064c0866",
+      "control:record-twice": "54b5b1c4ac18666c6393bd94328d14f5bb01658eb18af5ff5708793c598a0d61",
+      "control:fail-running": "60eb8430f3aad2c297c77d45213fcab104e4adab6ca50692a99fddb8c2b6c7c3",
+      "control:death-is-a-guess": "a16a55d1bd73e6a8fa57d39ff2adb258f1d8f3904f184dc1232fec96a4e3ff09",
+      "control:lease-more": "c5ab24e51c1a033831f1714ed95f033e9795b0bc8396c42ab7bc989913d5f243"
+     }
+    }
+   }
+  },
+  "badstate-protocol/BP-002": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "If a controller that stopped always starts again, faults end, and no step waits without end, then each job gets results from enough hosts or fails as often as the limit, and each worker deletes the files of every attempt that the queue has finished with.",
+   "checks": {
+    "tlc": {
+     "verdict": "holds",
+     "strength": "bounded",
+     "subject": "validated-model",
+     "statement_digest": "6d619c5db24849b32d63bb9cbca4e33ec3804374c382152bd44e0c63a83f329f",
+     "jobs": {
+      "main": "14167093a5db71ac9b77542c92796455fc163c4ae6c77897ec8749dd8ed0d38e",
+      "control:asks-once": "da7c3bf8f3e8304dbe8e445fbcb81c044cd172806932fe78201e95e311bf0cdf",
+      "control:forgets-recorded": "8682a53aa996b7056035ceeaaff7172fc1937ef69b45c7642345a5df39a376e1",
+      "control:forgets-dead": "baa71c4f70e5267f64f4f24e739b4080e60954e5d8b1013aab4b8c14c35a7978"
+     }
+    }
+   }
+  },
+  "badstate-protocol/BP-003": {
+   "verdict": "holds",
+   "finding": false,
+   "statement": "Every event that the real queue logged in two runs is allowed by the rules that the protocol model uses.",
+   "checks": {
+    "trace": {
+     "verdict": "holds",
+     "strength": "sampled",
+     "subject": "code",
+     "statement_digest": "f012582f812271bf8f60a2c8d9aa8c5ceac080de5665199a377a2c2504a8ff38",
+     "jobs": {
+      "main": "ecc0da962070d11511fc650707ddcd567fbf5e6f05ab02613b6620193af5d407",
+      "control:early-ack": "c168c04b2a284c7f9be87a9ac9c9882c4745c75c879354860b5ce6c22e918375",
+      "control:double-record": "1bd3adc46ed579f2b9ea4712e2232b217157f3637af433f68e1a332a28aea7c5",
+      "control:no-lease": "e8e263e3b7bb47a8c1825b78d0d258f36d42e775fc2f8618f9cbc6f3aa4e5122"
+     }
+    },
+    "crash": {
+     "verdict": "holds",
+     "strength": "sampled",
+     "subject": "code",
+     "statement_digest": "2b23fab5f634e05614b8d9db9bea8a30caa4cf5437b1fdc535f88a3b8a0d7d65",
+     "jobs": {
+      "main": "355f04f32e84f5580505999dc069ad69f1acc5f7f639ed641457949c0bea270e",
+      "control:lost-twice": "8b326e57043d14c30026262edcef47e73dc68fd22c43b0e040ab38a820347386",
+      "control:failed-twice": "d0b63d351c5781d011d983081656ea1a1030ae9911aaea6c60d1d6be27abc41c",
+      "control:early-ack": "62a93615c683f1d25985b6d4cd3b3705ca127a2abcdd8c5bb738204652f579ba"
+     }
+    }
+   }
+  },
+  "badstate-protocol/BP-004": {
+   "verdict": "refuted",
+   "finding": false,
+   "statement": "If the queue holds two results of one job, the results come from two different hosts.",
+   "checks": {
+    "tlc": {
+     "verdict": "refuted",
+     "strength": "bounded",
+     "subject": "model",
+     "statement_digest": "d8a97e1f229b8756c65a3923391f4afa44737d175a575acc67ace81842781a39",
+     "jobs": {
+      "main": "6ddaf4fbb5a3457800d65ea4eac8313e2de5a5f717407eb753748719b4348326",
+      "control:no-fault": "61ef80b9121aeca0e962f4725b07dfe271b2ad5fc7e41ebcfefe2db3156b6a56"
+     }
+    }
+   }
+  }
+ }
+}

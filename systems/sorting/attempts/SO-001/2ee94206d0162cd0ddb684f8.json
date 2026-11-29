@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2ee94206d0162cd0ddb684f8",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "35b566f9bea3e902c6f5991043f9393246fe3ff22c1a64b8116cdb6ea2e8c1bd",
+  "Sorting/Controls.lean": "fb95db95f76350afde99e18d8b1b55be03c7de1f893d89343ca75b7a98b03301",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "00ed3c4084a5d2a9523e5888b14e452d87c558828d82d596ddac980e11e31953",
+ "max_rss_mb": 1284,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/Sorting/Controls.lean",
+   "id": "orderIsNeeded",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.OrderIsNeeded",
+   "type": "Sorting.OrderIsNeeded",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:orderIsNeeded",
+ "wall_ms": 5766
+}

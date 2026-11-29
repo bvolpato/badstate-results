@@ -1,0 +1,26 @@
+id: SO-001
+title: Merge sort is correct
+statement: >-
+  For every list of integers, the output of the sort is in order and is a permutation of the input.
+kind: invariant
+origin: stated
+why: This is the full meaning of sorting. The proof covers lists of every length.
+checks:
+  - id: lean
+    title: Lean proof for every list
+    engine: lean
+    subject: model
+    bounds: None. The proof covers every list of integers.
+    assumptions:
+      - The program is a Lean function on lists. SO-002 checks an array program in Python.
+    config:
+      root: proofs
+      spec: proofs/Sorting/Spec.lean
+      obligations:
+        - {id: mergeKeepsAll, statement: Sorting.MergeKeepsAll, file: proofs/Sorting/MergeKeepsAll.lean, theorem: Sorting.mergeKeepsAll}
+        - {id: mergeKeepsOrder, statement: Sorting.MergeKeepsOrder, uses: [mergeKeepsAll], file: proofs/Sorting/MergeKeepsOrder.lean, theorem: Sorting.mergeKeepsOrder}
+        - {id: sortKeepsAll, statement: Sorting.SortKeepsAll, uses: [mergeKeepsAll], file: proofs/Sorting/SortKeepsAll.lean, theorem: Sorting.sortKeepsAll}
+        - {id: sortOrders, statement: Sorting.SortOrders, uses: [mergeKeepsOrder], file: proofs/Sorting/SortOrders.lean, theorem: Sorting.sortOrders}
+        - {id: correct, statement: Sorting.Correct, uses: [sortOrders, sortKeepsAll], file: proofs/Sorting/Correct.lean, theorem: Sorting.correct}
+        - {id: duplicatesAreCaught, statement: Sorting.DuplicatesAreCaught, file: proofs/Sorting/Controls.lean, theorem: Sorting.duplicatesAreCaught, control: true}
+        - {id: orderIsNeeded, statement: Sorting.OrderIsNeeded, file: proofs/Sorting/Controls.lean, theorem: Sorting.orderIsNeeded, control: true}

@@ -1,0 +1,85 @@
+slug: badstate-protocol
+title: The badstate job protocol
+kind: protocol
+summary: One controller sends jobs to many machines and collects results. Any part can stop at any time.
+  No result may be lost or counted twice. This tool checks itself here.
+atlas:
+  components:
+  - id: controller
+    title: Controller
+    kind: process
+    summary: One brain. Leases jobs, polls workers, and records results.
+    source:
+      file: src/badstate/controller.py
+      lines: ''
+  - id: queue
+    title: Queue
+    kind: storage
+    summary: A durable SQLite queue. Each transition is one transaction.
+    source:
+      file: src/badstate/queue.py
+      lines: ''
+  - id: worker
+    title: Worker
+    kind: process
+    summary: One file on each host. Starts runners and keeps their files.
+    source:
+      file: src/badstate/worker/bsworker.py
+      lines: ''
+  - id: runner
+    title: Runner
+    kind: process
+    summary: Runs one job in a sandbox. Survives a lost connection.
+  - id: ledger
+    title: Ledger
+    kind: storage
+    summary: Files in Git. An engine turns each result into a verdict.
+  edges:
+  - from: controller
+    to: queue
+    label: lease, record, ack
+  - from: controller
+    to: worker
+    label: submit, status, fetch, ack
+  - from: worker
+    to: runner
+    label: start once
+  - from: runner
+    to: worker
+    label: result file
+  - from: queue
+    to: ledger
+    label: recorded results
+  state:
+  - id: att
+    owner: queue
+    title: state of each attempt
+    durable: true
+  - id: files
+    owner: worker
+    title: result files of each attempt
+    durable: true
+  - id: watch
+    owner: controller
+    title: attempts that the controller polls
+  actions:
+  - id: Lease
+    component: queue
+    title: Give a job to a host
+  - id: Submit
+    component: worker
+    title: Start an attempt once
+  - id: Record
+    component: queue
+    title: Store a result once
+  - id: Delete
+    component: worker
+    title: Delete files after the record
+  - id: Restart
+    component: controller
+    title: Ask each worker what it has
+  faults:
+  - The controller stops between any two steps.
+  - A runner dies without a result.
+  - A host does not answer for a long time and then returns.
+labs: []

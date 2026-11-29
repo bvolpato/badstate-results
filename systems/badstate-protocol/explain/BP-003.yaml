@@ -1,0 +1,25 @@
+claim: BP-003
+author: the agent that built this system
+summary:
+- text: The first log has 1,539 events from a real run on seven hosts. The rules of the model explain
+    each one.
+  refs:
+  - cell:trace/main
+- text: The second log has 378 events from a run with injected faults. A signal killed the controller
+    and one runner, and the queue gave up one attempt.
+  refs:
+  - cell:crash/main
+- text: A new controller adopted the running attempts, marked the dead one as failed, and counted the
+    late result of the attempt that was given up.
+  refs:
+  - cell:crash/main
+- text: Damaged copies of both logs are rejected, so the check can see a wrong order, a repeated record,
+    a missing lease, and an attempt that fails twice.
+  refs:
+  - cell:trace/control:early-ack
+  - cell:trace/control:double-record
+  - cell:trace/control:no-lease
+  - cell:crash/control:failed-twice
+next:
+- text: A log names the digests of the code that wrote it. `badstate lint` warns when the code changes.
+  refs: []

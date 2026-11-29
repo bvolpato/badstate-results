@@ -1,0 +1,9 @@
+claim: BP-004
+check: tlc
+digest: d8a97e1f229b8756c65a3923391f4afa44737d175a575acc67ace81842781a39
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: The trace records two results of one job from one host after a lost attempt returns, now without
+  a crash, and the real queue permits the same steps. The real crash log also has a job with two results
+  from one host.

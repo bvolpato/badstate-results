@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2b4b186f65de738b49a19e51",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w1",
+ "inputs": {
+  "BadstateAudit.lean": "ce7000e439ad13b8312bc99496473c486d56c34f2f6ddcc6dfa6f4dcb1103269",
+  "Sorting/Controls.lean": "fb95db95f76350afde99e18d8b1b55be03c7de1f893d89343ca75b7a98b03301",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "6c0aa43e5cd53efb2af050d2dd7df27cb0799d1629247e32f425ed8758369265",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/Sorting/Controls.lean",
+   "id": "duplicatesAreCaught",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.DuplicatesAreCaught",
+   "type": "Sorting.DuplicatesAreCaught",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:duplicatesAreCaught",
+ "wall_ms": 6145
+}

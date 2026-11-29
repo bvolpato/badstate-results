@@ -1,0 +1,507 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "b0c307e6bb3e0929a984c72f",
+ "check": "tlc",
+ "claim": "SQ-001",
+ "engine": "tlc",
+ "host": "w3",
+ "inputs": {
+  "Spsc.cfg": "4fe60583ac788de64750506ea517790774ae1523d46560b6656a943c3e4ebad7",
+  "Spsc.tla": "5a6b389d60014c3defe94ba62a5bf5ebf9addd02777b58a11c90d94029b9fbf7"
+ },
+ "job_id": "21fafdf310d47fc032ce3608e924745c9ef7ee164f2bab502c03e87d1a5bfd07",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 6,
+   "distinct": 9,
+   "states": 15
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks NoRace after 5 steps.",
+  "trace": {
+   "actors": [
+    "C",
+    "P"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 0
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 0
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": ""
+    },
+    {
+     "action": "PushLoadHead",
+     "actor": "P",
+     "changed": [
+      "pc"
+     ],
+     "index": 2,
+     "source": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 0
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 0
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "write"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": "The producer loads head and sees 0 freed slots."
+    },
+    {
+     "action": "PushWrite",
+     "actor": "P",
+     "changed": [
+      "slot",
+      "knows",
+      "pc",
+      "count"
+     ],
+     "index": 3,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "store"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": "The producer writes item 1 into slot 0."
+    },
+    {
+     "action": "PushStoreTail",
+     "actor": "P",
+     "changed": [
+      "stores",
+      "pc"
+     ],
+     "index": 4,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The producer stores tail = 1. This announces the item."
+    },
+    {
+     "action": "PopLoadTail",
+     "actor": "C",
+     "changed": [
+      "floor",
+      "pc"
+     ],
+     "index": 5,
+     "source": 4,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 2,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "read",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The consumer loads tail and sees 1 published items."
+    },
+    {
+     "action": "PopRead",
+     "actor": "C",
+     "changed": [
+      "slot",
+      "out",
+      "race",
+      "knows",
+      "pc",
+      "count"
+     ],
+     "index": 6,
+     "state": {
+      "count": {
+       "C": 1,
+       "P": 1
+      },
+      "floor": {
+       "C": 2,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 1,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [
+       0
+      ],
+      "pc": {
+       "C": "store",
+       "P": "load"
+      },
+      "race": "C reads a slot that P may still be writing",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 1,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The consumer reads slot 0 and receives 0. C reads a slot that P may still be writing"
+    }
+   ],
+   "violated": "NoRace"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "push_load_tail=Acquire,push_load_head=Acquire,push_store_tail=Release,pop_load_head=Relaxed,pop_load_tail=Relaxed,pop_store_head=Release",
+ "wall_ms": 1406
+}

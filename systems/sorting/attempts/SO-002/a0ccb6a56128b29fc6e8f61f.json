@@ -1,0 +1,59 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "a0ccb6a56128b29fc6e8f61f",
+ "check": "exhaustive",
+ "claim": "SO-002",
+ "engine": "python",
+ "host": "w3",
+ "inputs": {
+  "check_sort.py": "4b6033cfef0e76199bf4f8b2b475e38419e162145ca105dbd7343ae2631a3db3",
+  "merge_sort.py": "f6f741f2c855511f07d379b78f4a2dff19b8fe5ba2321a2811c16e474ecbb09c"
+ },
+ "job_id": "8e9dc45865b50ae9c95379b06d74e1a0d18314349a3acbe89e10b567d6b113d5",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "counterexample": {
+   "expected": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "input": [
+    1,
+    0
+   ],
+   "output": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "detail": "",
+  "stats": {
+   "cases": 8
+  },
+  "strength": "bounded",
+  "summary": "The array [1, 0] gives a wrong result.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "python": "3.13.18"
+ },
+ "variant": "control:loses",
+ "wall_ms": 233
+}

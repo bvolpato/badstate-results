@@ -1,0 +1,283 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2919582af8a1e716836c28ba",
+ "check": "tlc",
+ "claim": "BP-001",
+ "engine": "tlc",
+ "host": "w1",
+ "inputs": {
+  "Protocol.cfg": "7a5c5c81ab8ba1f029832f5f7267e6b19d2c7bb2174a29a97fb229d66a3b8f2d",
+  "Protocol.tla": "7ee51fcfda3216de51ba201fa8e29d1d8ccd879bd88056954f2076305e1b79e2",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2"
+ },
+ "job_id": "c5ab24e51c1a033831f1714ed95f033e9795b0bc8396c42ab7bc989913d5f243",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 4,
+   "distinct": 35,
+   "states": 40
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks NotTooMany after 3 steps.",
+  "trace": {
+   "actors": [
+    "controller"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [],
+      "wasted": false,
+      "watch": [],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": ""
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 2,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1
+      ],
+      "wasted": false,
+      "watch": [
+       1
+      ],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 1 to a host."
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 3,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "h2",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2
+      ],
+      "wasted": false,
+      "watch": [
+       1,
+       2
+      ],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 2 to a host."
+    },
+    {
+     "action": "Lease",
+     "actor": "controller",
+     "changed": [
+      "att",
+      "used",
+      "watch"
+     ],
+     "index": 4,
+     "state": {
+      "acked": [],
+      "ask": false,
+      "att": [
+       {
+        "host": "h1",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "h2",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "h3",
+        "job": "j1",
+        "state": "leased"
+       },
+       {
+        "host": "",
+        "job": "",
+        "state": "none"
+       }
+      ],
+      "crashes": 0,
+      "got": [],
+      "late": [],
+      "up": true,
+      "used": [
+       1,
+       2,
+       3
+      ],
+      "wasted": false,
+      "watch": [
+       1,
+       2,
+       3
+      ],
+      "worker": [
+       "none",
+       "none",
+       "none",
+       "none"
+      ],
+      "writes": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "text": "The queue gives attempt 3 to a host."
+    }
+   ],
+   "violated": "NotTooMany"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:lease-more",
+ "wall_ms": 1853
+}

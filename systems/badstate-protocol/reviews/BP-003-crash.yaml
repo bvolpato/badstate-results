@@ -1,0 +1,8 @@
+claim: BP-003
+check: crash
+digest: 2b23fab5f634e05614b8d9db9bea8a30caa4cf5437b1fdc535f88a3b8a0d7d65
+author: the builder
+reader: independent reader agent
+verdict: faithful
+notes: The log has a Lose with a late Record and a Fail, and TLC checks each event with the shared rules.
+  The run recorded its code digests, which equal the current code, and the bounds now match the log.

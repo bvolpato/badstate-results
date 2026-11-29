@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "f64302145880053a7a4237da",
+ "check": "lean",
+ "claim": "SQ-003",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "ac1f21076695e9be383445cad148cf3abd39a9c199811933b240d7949cd20413",
+  "Spsc/Controls.lean": "c9ee03ef75cca16fe64c4b9d2d3e08d91bfb7c0fde3496601cd42fd3f28cb5ec",
+  "Spsc/Spec.lean": "24505750d5072dab06eac6321b286344d28fba00ea6df91bdbc2318811da7238",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "4340bbbaf07cfc113094a6e470f54b7df25b79d0e9f3ce9bc4095e39208f879c",
+ "max_rss_mb": 1283,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/Spsc/Controls.lean",
+   "id": "offByOneIsCaught",
+   "kernel": true,
+   "proved": true,
+   "statement": "Spsc.OffByOneIsCaught",
+   "type": "Spsc.OffByOneIsCaught",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:offByOneIsCaught",
+ "wall_ms": 11080
+}

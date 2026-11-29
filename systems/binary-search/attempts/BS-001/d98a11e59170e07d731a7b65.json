@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "d98a11e59170e07d731a7b65",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w5",
+ "inputs": {
+  "BadstateAudit.lean": "849fd45a0dffaabefc598fe9a5790e99b6290367d37cb7d094d6568bb43bca8a",
+  "BinarySearch/MidInside.lean": "d2e5ea40cd0025ca3199201ea1bc5a6bd981774831836849c1ac32c244f9c161",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "6525ab61a839caea1e51858cee99052c4a7ee3a14a1bb95fd9a674120144ace0",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/BinarySearch/MidInside.lean",
+   "id": "midInside",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.MidInside",
+   "type": "BinarySearch.MidInside",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795824000.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:midInside",
+ "wall_ms": 16267
+}

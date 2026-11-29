@@ -1,0 +1,41 @@
+id: BP-003
+title: The real queue follows the rules of the model
+statement: >-
+  Every event that the real queue logged in two runs is allowed by the rules that the protocol model
+  uses.
+kind: equivalence
+origin: trace
+why: A proof about a model says nothing about code that behaves in another way.
+checks:
+  - id: trace
+    title: A log of a real run on several hosts
+    engine: trace
+    subject: code
+    bounds: One log of one real run on seven hosts without a fault. The log names the code that wrote it.
+    config:
+      module: models/QueueTrace.tla
+      extra: [models/Rules.tla]
+      events: traces/fan-out.json
+      fields: [type, job_id, attempt_id, host]
+      constants: {MaxFailures: 3, Confirm: 2}
+      wall_s: 900
+    controls:
+      - {id: early-ack, title: "The log with an ack before its record", set: {mutate: [{kind: swap, type: Record, with: Ack, nth: 3}]}}
+      - {id: double-record, title: "The log with one record twice", set: {mutate: [{kind: duplicate, type: Record, nth: 5}]}}
+      - {id: no-lease, title: "The log without one lease", set: {mutate: [{kind: drop, type: Lease, nth: 2}]}}
+  - id: crash
+    title: A log of a run with a killed controller, a dead runner, and a late result
+    engine: trace
+    subject: code
+    bounds: One log of one real run on three hosts. The controller and one runner were killed, the late result of an attempt that was given up counted, and a new controller finished.
+    config:
+      module: models/QueueTrace.tla
+      extra: [models/Rules.tla]
+      events: traces/crash.json
+      fields: [type, job_id, attempt_id, host]
+      constants: {MaxFailures: 3, Confirm: 2}
+      wall_s: 900
+    controls:
+      - {id: lost-twice, title: "The log with one lost attempt twice", set: {mutate: [{kind: duplicate, type: Lose, nth: 0}]}}
+      - {id: failed-twice, title: "The log with one failed attempt twice", set: {mutate: [{kind: duplicate, type: Fail, nth: 0}]}}
+      - {id: early-ack, title: "The log with an ack before its record", set: {mutate: [{kind: swap, type: Record, with: Ack, nth: 20}]}}

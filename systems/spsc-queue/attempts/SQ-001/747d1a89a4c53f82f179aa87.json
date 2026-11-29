@@ -1,0 +1,38 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "747d1a89a4c53f82f179aa87",
+ "check": "loom",
+ "claim": "SQ-001",
+ "engine": "cargo",
+ "host": "w6",
+ "inputs": {
+  "src/Cargo.lock": "4d4020b82b7e4740bafa3639694b6b189b5f3d7bd4f0385de68080380ec6267a",
+  "src/Cargo.toml": "8f5bc2321920579204623de885e994786423d9da452959170c7012f253663303",
+  "src/src/main.rs": "7eca7dff83a14ac778188c65dc9f9fe463546a83b4cf9c34e5cb526bb020205c",
+  "src/src/queue.rs": "b78762baac28baef8bd8b1bf20bf9ea661a39239db3a0c1bdb90f133f0cb41b0"
+ },
+ "job_id": "eda9989373ef4a3dbedd11f31c28d016620122e0b87139be6473f4a6104c4520",
+ "max_rss_mb": 20,
+ "os": "linux",
+ "outcome": {
+  "counterexample": {
+   "message": "Causality violation: Concurrent read and write accesses. "
+  },
+  "detail": "",
+  "stats": {
+   "executions": 1
+  },
+  "strength": "bounded",
+  "summary": "Execution 1 fails: Causality violation: Concurrent read and write accesses.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "rust": "1.99.1"
+ },
+ "variant": "push_load_tail=Acquire,push_load_head=Relaxed,push_store_tail=Relaxed,pop_load_head=Relaxed,pop_load_tail=Relaxed,pop_store_head=Relaxed",
+ "wall_ms": 2415
+}

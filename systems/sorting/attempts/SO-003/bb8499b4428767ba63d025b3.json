@@ -1,0 +1,41 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "bb8499b4428767ba63d025b3",
+ "check": "lean",
+ "claim": "SO-003",
+ "engine": "lean",
+ "host": "local",
+ "inputs": {
+  "BadstateAudit.lean": "2e3a29dc1bf42def888a21ef1580915d49b0d60bf95c31f51211d4452ba6abc9",
+  "BadstateFinal.lean": "fbd54e9c037dedd8b99e5205d49baa4da0e1d6aaf435778d467fe8707dca4400",
+  "Sorting/AnswerIsUnique.lean": "a188a8e97d034ddcb27c3bc749e25944cda1f025d054ffcfb5e8e00fdb9864c7",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "Sorting/UniqueControls.lean": "2e3cad6565ae5aa1bf12212b103609e7dc710bcefbe2a7bedcc828fe9af79b34",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "fad32ee0999483cbf46400ab7cc7e3b00ea1dea12e1d797535ddf43b54b77c3a",
+ "max_rss_mb": 1284,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 3
+  },
+  "strength": "proved",
+  "summary": "Lean proved 1 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 7853
+}

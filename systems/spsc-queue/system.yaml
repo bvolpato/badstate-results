@@ -1,0 +1,128 @@
+slug: spsc-queue
+title: Lock-free queue
+kind: algorithm
+summary: A queue for one producer and one consumer, without a lock. Six memory accesses each have an ordering.
+  Too weak is a data race. Too strong costs time. Which orderings are needed?
+atlas:
+  components:
+  - id: producer
+    title: Producer
+    kind: thread
+    summary: Writes a slot, then publishes it.
+    source:
+      file: loom/src/queue.rs
+      lines: 44-53
+  - id: consumer
+    title: Consumer
+    kind: thread
+    summary: Reads a slot, then frees it.
+    source:
+      file: loom/src/queue.rs
+      lines: 56-66
+  - id: tail
+    title: tail
+    kind: atomic
+    summary: Published items. Only the producer stores it.
+  - id: head
+    title: head
+    kind: atomic
+    summary: Freed slots. Only the consumer stores it.
+  - id: slots
+    title: slots[N]
+    kind: memory
+    summary: Plain memory. Needs an order from tail and head.
+  edges:
+  - from: producer
+    to: slots
+    label: write item
+  - from: producer
+    to: tail
+    label: 'store: publish'
+  - from: tail
+    to: consumer
+    label: 'load: what is ready'
+  - from: slots
+    to: consumer
+    label: read item
+  - from: consumer
+    to: head
+    label: 'store: free'
+  - from: head
+    to: producer
+    label: 'load: what is free'
+  state:
+  - id: tail
+    owner: producer
+    title: 'tail: published items'
+  - id: head
+    owner: consumer
+    title: 'head: freed slots'
+  - id: slots
+    owner: slots
+    title: 'slots: the items'
+  actions:
+  - id: PushLoadHead
+    component: producer
+    title: 'Load head: is there room?'
+    source:
+      file: loom/src/queue.rs
+      lines: '46'
+  - id: PushWrite
+    component: producer
+    title: Write the slot
+    source:
+      file: loom/src/queue.rs
+      lines: '50'
+  - id: PushStoreTail
+    component: producer
+    title: 'Store tail: publish'
+    source:
+      file: loom/src/queue.rs
+      lines: '51'
+  - id: PopLoadTail
+    component: consumer
+    title: 'Load tail: is there an item?'
+    source:
+      file: loom/src/queue.rs
+      lines: '58'
+  - id: PopRead
+    component: consumer
+    title: Read the slot
+    source:
+      file: loom/src/queue.rs
+      lines: '62'
+  - id: PopStoreHead
+    component: consumer
+    title: 'Store head: free'
+    source:
+      file: loom/src/queue.rs
+      lines: '63'
+  faults:
+  - A relaxed load can return an old counter.
+  - A relaxed store can become visible before the slot that it announces.
+  - A second producer can call push, because the type allows it.
+labs:
+- title: Which orderings are needed?
+  summary: Each point is one choice of six orderings. A TLA+ model and the Rust code check every point.
+  axes:
+    push_load_tail:
+    - Relaxed
+    - Acquire
+    push_load_head:
+    - Relaxed
+    - Acquire
+    push_store_tail:
+    - Relaxed
+    - Release
+    pop_load_head:
+    - Relaxed
+    - Acquire
+    pop_load_tail:
+    - Relaxed
+    - Acquire
+    pop_store_head:
+    - Relaxed
+    - Release
+  checks:
+  - SQ-001/tlc
+  - SQ-001/loom

@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "4dd760df1da2acbb8ce6c411",
+ "check": "lean",
+ "claim": "BS-002",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "6ff3bdd582cf633465726cad809202d8c6f5a5fb1dd56189f492faaff2bc0265",
+  "BinarySearch/Fast.lean": "6605312de91f84bf38e8bea282d362ffba125130a2962a425a3c68ff7808b6a4",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "02fe18d05e3a17dbba0be4349ee072a0f01e986b65df7e8a0e8e0bc6943f084f",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/BinarySearch/Fast.lean",
+   "id": "fast",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.Fast",
+   "type": "BinarySearch.Fast",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:fast",
+ "wall_ms": 9708
+}

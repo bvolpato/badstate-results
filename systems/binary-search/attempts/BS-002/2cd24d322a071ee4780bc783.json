@@ -1,0 +1,41 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "2cd24d322a071ee4780bc783",
+ "check": "lean",
+ "claim": "BS-002",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "ade8f21d71e889616423f225c9f39b60413bb3991384312431b1dc9e0ddf4ab6",
+  "BadstateFinal.lean": "816ab3faf679f7e3fc72aae83dd102a17c3a0a7bc07ec6fb63745d47dbd6d403",
+  "BinarySearch/Fast.lean": "6605312de91f84bf38e8bea282d362ffba125130a2962a425a3c68ff7808b6a4",
+  "BinarySearch/SlowSearch.lean": "b5e1ca25367a5fe46a623cbfc7ffee2bb0f9ff38819b808e1aced295e368ab8e",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "424ccee6d9a92006799291319c0ee1ff5197bf0f13e73315292b69035e15074a",
+ "max_rss_mb": 20,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 2
+  },
+  "strength": "proved",
+  "summary": "Lean proved 1 statements, and two kernels agree.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795824000.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "assembly",
+ "wall_ms": 23253
+}

@@ -1,0 +1,28 @@
+claim: BP-002
+author: the agent that built this system
+summary:
+- text: The first controller had two faults after a restart. It looked only at some of the attempts that
+    its predecessor left.
+  refs:
+  - check:tlc
+- text: In this trace a runner dies, and the controller stops before it notices. The new controller ignores
+    the attempt, so the job never ends.
+  refs:
+  - step:tlc/control:forgets-dead#4
+  - step:tlc/control:forgets-dead#6
+  - step:tlc/control:forgets-dead#7
+- text: The second fault concerned attempts that the queue had finished with. Their deletion never ended.
+  refs:
+  - cell:tlc/control:forgets-recorded
+- text: TLC found the second fault. The first version of the model hid the first fault, because it was
+    kinder than the code. A reader found that.
+  refs:
+  - cell:tlc/control:forgets-dead
+- text: The second version still had a gap. If a worker did not answer a request to delete, the same controller
+    never asked again.
+  refs:
+  - step:tlc/control:asks-once#9
+- text: With all repairs, every job ends and every finished attempt is deleted.
+  refs:
+  - cell:tlc/main
+next: []

@@ -1,0 +1,36 @@
+slug: sorting
+title: Merge sort
+kind: toy
+summary: Put a list in order. The easy half of "correct" is the order. The half that people forget is
+  that no element may appear or disappear.
+atlas:
+  components:
+  - id: sort
+    title: sort
+    kind: function
+    summary: Splits a list, sorts both halves, and merges them.
+  - id: merge
+    title: merge
+    kind: function
+    summary: Joins two lists that are in order.
+  edges:
+  - from: sort
+    to: sort
+    label: each half
+  - from: sort
+    to: merge
+    label: two sorted halves
+  - from: merge
+    to: merge
+    label: shorter lists
+  actions:
+  - id: left
+    component: merge
+    title: 'x <= y: take x'
+  - id: right
+    component: merge
+    title: 'y < x: take y'
+  faults:
+  - A merge that drops one of two equal elements still gives a list in order.
+  - A merge that prefers the right side on a tie is correct, but it is not stable.
+labs: []

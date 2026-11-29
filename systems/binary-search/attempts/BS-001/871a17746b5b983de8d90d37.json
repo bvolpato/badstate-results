@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "871a17746b5b983de8d90d37",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w4",
+ "inputs": {
+  "BadstateAudit.lean": "c5c758297314eaa14c5912ec75279daaf3d89ae72a72860fc0a2cd0bf6123932",
+  "BinarySearch/Controls.lean": "49839ef9fb7deeef6c80040d4db691b183c2f07aa69b89835cdf46d9521549a2",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "ddc430b96217bc4a490f8833516502d37d0508e4f8345ae73295a9ebefff7fe6",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/BinarySearch/Controls.lean",
+   "id": "orderIsNeeded",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.OrderIsNeeded",
+   "type": "BinarySearch.OrderIsNeeded",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:orderIsNeeded",
+ "wall_ms": 6203
+}

@@ -1,0 +1,53 @@
+id: BP-002
+title: Every job ends, and files do not stay
+statement: >-
+  If a controller that stopped always starts again, faults end, and no step waits without end, then
+  each job gets results from enough hosts or fails as often as the limit, and each worker deletes the
+  files of every attempt that the queue has finished with.
+kind: liveness
+origin: implied
+why: >-
+  The first version of the controller failed both halves. A restart ignored recorded attempts, so
+  their deletion never ended. It also ignored attempts whose runner had died, so their job never
+  ended. The model found the first fault, and a reader of the model found the second. The second
+  version did not try a failed deletion again, and the reader found that too.
+depends_on: [BP-001]
+checks:
+  - id: tlc
+    title: Progress under fairness
+    engine: tlc
+    subject: validated-model
+    validated_by: BP-003/crash
+    bounds: 1 job, 2 hosts, 1 confirmation, 4 attempts, a limit of 2 failures, and 2 faults of any kind.
+    assumptions:
+      - A controller that stopped always starts again. Faults end at some time.
+      - A worker reports a deletion only when the files are gone, and the controller asks again about the others. A test checks the worker.
+      - Enough hosts can run the job. Without them, the real controller returns and the job stays open.
+    config:
+      module: models/Protocol.tla
+      extra: [models/Rules.tla]
+      constants: {Jobs: [j1], Hosts: [h1, h2], MaxAttempts: 4, MaxCrashes: 2, MaxFailures: 2, Confirm: 1, ACK_EARLY: false, RECORD_TWICE: false, FORGET_RECORDED: false, FORGET_DEAD: false, FAIL_RUNNING: false, LEASE_MORE: false, ASK_ONCE: false, DEATH_IS_A_GUESS: false}
+      properties: [JobsEnd, FilesGo]
+      wall_s: 1800
+    controls:
+      - {id: asks-once, title: "The second version: no second question after an error", set: {constants: {ASK_ONCE: true}, properties: [FilesGo]}}
+      - {id: forgets-recorded, title: "The first version: a restart ignores recorded attempts", set: {constants: {FORGET_RECORDED: true}, properties: [FilesGo]}}
+      - {id: forgets-dead, title: "The first version: a restart ignores dead runners", set: {constants: {FORGET_DEAD: true}, properties: [JobsEnd]}}
+    narrate:
+      Lease: "The queue gives attempt {act.attempt} to a host."
+      Submit: "The worker starts attempt {act.attempt}."
+      Start: "The queue notes that attempt {act.attempt} runs."
+      Finish: "The host finishes attempt {act.attempt}. The result is in its files."
+      Die: "The runner of attempt {act.attempt} dies without a result."
+      Fetch: "The controller copies the result of attempt {act.attempt} into memory."
+      Record: "The queue stores the result of attempt {act.attempt}."
+      Fail: "The worker reports that the runner of attempt {act.attempt} is dead. The queue marks it as failed."
+      Error: "The worker answers with an error. The queue gives up attempt {act.attempt}."
+      Delete: "The worker deletes the files of attempt {act.attempt}."
+      Ack: "The queue notes that the files of attempt {act.attempt} are gone."
+      GiveUp: "The host does not answer. The queue marks attempt {act.attempt} as lost."
+      Crash: "The controller stops. Its memory is gone."
+      DieLate: "The runner of attempt {act.attempt} dies right after it wrote its result."
+      Drop: "The worker does not answer the request to delete attempt {act.attempt}."
+      Ask: "The controller asks the worker again what it has."
+      Restart: "A new controller asks each worker what it has."

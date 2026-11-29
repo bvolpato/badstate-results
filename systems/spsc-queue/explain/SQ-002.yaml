@@ -1,0 +1,19 @@
+claim: SQ-002
+author: the agent that built this system
+summary:
+- text: With the four needed orderings, every schedule with 1, 2, or 3 slots delivers items in order.
+  refs:
+  - cell:tlc/N=1
+  - cell:tlc/N=2
+  - cell:tlc/N=3
+- text: The control makes the danger visible. The producer writes item 1 and announces it with a Relaxed
+    store.
+  refs:
+  - step:tlc/control:relaxed-publish#3
+  - step:tlc/control:relaxed-publish#4
+- text: The consumer sees the announcement and reads the slot. It receives 0, the content from before
+    the write.
+  refs:
+  - step:tlc/control:relaxed-publish#5
+  - step:tlc/control:relaxed-publish#6
+next: []

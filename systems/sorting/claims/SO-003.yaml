@@ -1,0 +1,22 @@
+id: SO-003
+title: There is only one correct answer
+statement: >-
+  If two lists are both in order and both are permutations of one input, they are the same list.
+kind: equivalence
+origin: hypothesis
+why: >-
+  This shows that the specification has no gap. Any two correct sorts of integers agree, so a
+  faster sort can be compared with a slow one.
+checks:
+  - id: lean
+    title: Lean proof for every list
+    engine: lean
+    subject: model
+    bounds: None. The proof covers every list of integers.
+    config:
+      root: proofs
+      spec: proofs/Sorting/Spec.lean
+      obligations:
+        - {id: answerIsUnique, statement: Sorting.AnswerIsUnique, file: proofs/Sorting/AnswerIsUnique.lean, theorem: Sorting.answerIsUnique}
+        - {id: oneInputIsNeeded, statement: Sorting.OneInputIsNeeded, file: proofs/Sorting/UniqueControls.lean, theorem: Sorting.oneInputIsNeeded, control: true}
+        - {id: bothOrdersAreNeeded, statement: Sorting.BothOrdersAreNeeded, file: proofs/Sorting/UniqueControls.lean, theorem: Sorting.bothOrdersAreNeeded, control: true}

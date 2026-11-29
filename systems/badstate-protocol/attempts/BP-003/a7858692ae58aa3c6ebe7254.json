@@ -1,0 +1,38 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "a7858692ae58aa3c6ebe7254",
+ "check": "crash",
+ "claim": "BP-003",
+ "engine": "trace",
+ "host": "local",
+ "inputs": {
+  "QueueTrace.cfg": "2c28aa649bade261d3a91f843786594c3761c45b3317888ae46314017853de2e",
+  "QueueTrace.tla": "c9a33046aa38819d0fd6951da7bf583c10f4b021028e8d883cdf8f17ec4b03d5",
+  "Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
+  "TraceData.tla": "7dd796656f3a5ffec734f48b345a8d00fba371c20d5f42c3f7cf555406f6e054"
+ },
+ "job_id": "355f04f32e84f5580505999dc069ad69f1acc5f7f639ed641457949c0bea270e",
+ "max_rss_mb": 165,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 379,
+   "distinct": 379,
+   "states": 380
+  },
+  "strength": "sampled",
+  "summary": "The model explains every event of the log.",
+  "verdict": "holds"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "main",
+ "wall_ms": 983
+}

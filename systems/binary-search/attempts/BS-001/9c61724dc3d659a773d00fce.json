@@ -1,0 +1,54 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "9c61724dc3d659a773d00fce",
+ "check": "lean",
+ "claim": "BS-001",
+ "engine": "lean",
+ "host": "w5",
+ "inputs": {
+  "BadstateAudit.lean": "cb6beb57a1de148cf1d36dd0141488da2fc0e77b89e81c52caa7c3b88f410fd0",
+  "BinarySearch/Controls.lean": "49839ef9fb7deeef6c80040d4db691b183c2f07aa69b89835cdf46d9521549a2",
+  "BinarySearch/Spec.lean": "86424c87efe59f1158490d0c11753c82d6beb907ef96868dcd6d052631faf626",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "507701068073beab77ab5bb533f090d3728dc5cc552d72044b68e37b5d301bda",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": true,
+   "error": "",
+   "file": "proofs/BinarySearch/Controls.lean",
+   "id": "offByOneIsCaught",
+   "kernel": true,
+   "proved": true,
+   "statement": "BinarySearch.OffByOneIsCaught",
+   "type": "BinarySearch.OffByOneIsCaught",
+   "uses": []
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved that the wrong variant fails.",
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795824000.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:offByOneIsCaught",
+ "wall_ms": 7397
+}

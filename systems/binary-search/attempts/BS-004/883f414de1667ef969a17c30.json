@@ -1,0 +1,35 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "883f414de1667ef969a17c30",
+ "check": "z3",
+ "claim": "BS-004",
+ "engine": "smt",
+ "host": "w2",
+ "inputs": {
+  "query.smt2": "23e1eae2a98cdf44d2a797503e7257bf9be6939fdf3043e8716ff1cb783b6e22"
+ },
+ "job_id": "fe5df30cf51620f26812d44b9e7ba6c2683150133abf6a03ef3a61a6d95f16bc",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "counterexample": {
+   "hi": "2065184832",
+   "lo": "2033480640",
+   "mid": "-98150912"
+  },
+  "detail": "",
+  "stats": {},
+  "strength": "proved",
+  "summary": "Z3 found a counterexample.",
+  "verdict": "refuted"
+ },
+ "role": "main",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795824000.0,
+ "tools": {
+  "z3": "5.3.3"
+ },
+ "variant": "main",
+ "wall_ms": 140
+}

@@ -1,0 +1,863 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "68cc35b9266f8a16dd0357bf",
+ "check": "tlc",
+ "claim": "SQ-002",
+ "engine": "tlc",
+ "host": "local",
+ "inputs": {
+  "Spsc.cfg": "5510d7d45b4f495a21f12054a2d102adde960fcb3f306630f82fc3509a940a34",
+  "Spsc.tla": "5a6b389d60014c3defe94ba62a5bf5ebf9addd02777b58a11c90d94029b9fbf7"
+ },
+ "job_id": "793903fe70578d32633f8e0b739a3a20fc358ba24165b496359961cc9f439825",
+ "max_rss_mb": 112,
+ "os": "macos",
+ "outcome": {
+  "detail": "",
+  "stats": {
+   "depth": 10,
+   "distinct": 27,
+   "states": 48
+  },
+  "strength": "bounded",
+  "summary": "TLC reached a state that breaks Capacity after 9 steps.",
+  "trace": {
+   "actors": [
+    "P"
+   ],
+   "steps": [
+    {
+     "action": "Init",
+     "actor": "",
+     "changed": [],
+     "index": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 0
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 0
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": ""
+    },
+    {
+     "action": "PushLoadHead",
+     "actor": "P",
+     "changed": [
+      "pc"
+     ],
+     "index": 2,
+     "source": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 0
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 0
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "write"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": "The producer loads head and sees 0 freed slots."
+    },
+    {
+     "action": "PushWrite",
+     "actor": "P",
+     "changed": [
+      "slot",
+      "knows",
+      "pc",
+      "count"
+     ],
+     "index": 3,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "store"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ]
+      }
+     },
+     "text": "The producer writes item 1 into slot 0."
+    },
+    {
+     "action": "PushStoreTail",
+     "actor": "P",
+     "changed": [
+      "stores",
+      "pc"
+     ],
+     "index": 4,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The producer stores tail = 1. This announces the item."
+    },
+    {
+     "action": "PushLoadHead",
+     "actor": "P",
+     "changed": [
+      "pc"
+     ],
+     "index": 5,
+     "source": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 1
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 1
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "write"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 0,
+        "w": 0
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The producer loads head and sees 0 freed slots."
+    },
+    {
+     "action": "PushWrite",
+     "actor": "P",
+     "changed": [
+      "slot",
+      "knows",
+      "pc",
+      "count"
+     ],
+     "index": 6,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 2
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 2
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "store"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 2,
+        "w": 2
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        }
+       ]
+      }
+     },
+     "text": "The producer writes item 2 into slot 1."
+    },
+    {
+     "action": "PushStoreTail",
+     "actor": "P",
+     "changed": [
+      "stores",
+      "pc"
+     ],
+     "index": 7,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 2
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 2
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 2,
+        "w": 2
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        },
+        {
+         "at": 7,
+         "rel": {
+          "C": 0,
+          "P": 2
+         },
+         "val": 2
+        }
+       ]
+      }
+     },
+     "text": "The producer stores tail = 2. This announces the item."
+    },
+    {
+     "action": "PushLoadHead",
+     "actor": "P",
+     "changed": [
+      "pc"
+     ],
+     "index": 8,
+     "source": 1,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 2
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 2
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "write"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 0,
+        "r": 0,
+        "val": 1,
+        "w": 1
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 2,
+        "w": 2
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        },
+        {
+         "at": 7,
+         "rel": {
+          "C": 0,
+          "P": 2
+         },
+         "val": 2
+        }
+       ]
+      }
+     },
+     "text": "The producer loads head and sees 0 freed slots."
+    },
+    {
+     "action": "PushWrite",
+     "actor": "P",
+     "changed": [
+      "slot",
+      "knows",
+      "pc",
+      "count"
+     ],
+     "index": 9,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 3
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 3
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "store"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 1,
+        "r": 0,
+        "val": 3,
+        "w": 3
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 2,
+        "w": 2
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        },
+        {
+         "at": 7,
+         "rel": {
+          "C": 0,
+          "P": 2
+         },
+         "val": 2
+        }
+       ]
+      }
+     },
+     "text": "The producer writes item 3 into slot 0."
+    },
+    {
+     "action": "PushStoreTail",
+     "actor": "P",
+     "changed": [
+      "stores",
+      "pc"
+     ],
+     "index": 10,
+     "state": {
+      "count": {
+       "C": 0,
+       "P": 3
+      },
+      "floor": {
+       "C": 1,
+       "P": 1
+      },
+      "knows": {
+       "C": {
+        "C": 0,
+        "P": 0
+       },
+       "P": {
+        "C": 0,
+        "P": 3
+       }
+      },
+      "out": [],
+      "pc": {
+       "C": "load",
+       "P": "load"
+      },
+      "race": "",
+      "slot": {
+       "0": {
+        "old": 1,
+        "r": 0,
+        "val": 3,
+        "w": 3
+       },
+       "1": {
+        "old": 0,
+        "r": 0,
+        "val": 2,
+        "w": 2
+       }
+      },
+      "stores": {
+       "head": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        }
+       ],
+       "tail": [
+        {
+         "at": 1,
+         "rel": {
+          "C": 0,
+          "P": 0
+         },
+         "val": 0
+        },
+        {
+         "at": 4,
+         "rel": {
+          "C": 0,
+          "P": 1
+         },
+         "val": 1
+        },
+        {
+         "at": 7,
+         "rel": {
+          "C": 0,
+          "P": 2
+         },
+         "val": 2
+        },
+        {
+         "at": 10,
+         "rel": {
+          "C": 0,
+          "P": 3
+         },
+         "val": 3
+        }
+       ]
+      }
+     },
+     "text": "The producer stores tail = 3. This announces the item."
+    }
+   ],
+   "violated": "Capacity"
+  },
+  "verdict": "refuted"
+ },
+ "role": "control",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "jre": "21.0.13.1+2",
+  "tla2tools": "1.7.4"
+ },
+ "variant": "control:too-much-room",
+ "wall_ms": 915
+}

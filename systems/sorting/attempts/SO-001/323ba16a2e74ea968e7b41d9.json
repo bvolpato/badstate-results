@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "323ba16a2e74ea968e7b41d9",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w6",
+ "inputs": {
+  "BadstateAudit.lean": "6df424e47719aeada5602e0121ae756724ff2c46905d5efa5a9a3909d2737a55",
+  "Sorting/SortOrders.lean": "8f18a26641ab88d49c892c1283e4da997895f3b486d8e0c100b9b86db34199e3",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "cd088996b195dc3d619f97f085720d39b724800d9ffbd69d1706da558371e2b1",
+ "max_rss_mb": 20,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Sorting/SortOrders.lean",
+   "id": "sortOrders",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.SortOrders",
+   "type": "Sorting.MergeKeepsOrder → Sorting.SortOrders",
+   "uses": [
+    "mergeKeepsOrder"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795910400.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:sortOrders",
+ "wall_ms": 7137
+}

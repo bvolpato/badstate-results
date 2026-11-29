@@ -1,0 +1,35 @@
+id: SQ-002
+title: Items arrive in order
+statement: >-
+  With the four needed orderings, the consumer receives item 1, then item 2, and so on, and the
+  queue never holds more items than it has slots.
+kind: invariant
+origin: stated
+why: A data race is undefined behavior. This claim shows the consequence that a user can see.
+depends_on: [SQ-001]
+checks:
+  - id: tlc
+    title: Weak-memory model with three sizes
+    engine: tlc
+    subject: model
+    bounds: 1 to 3 slots and 4 items. All schedules and all allowed loads. This is a safety check, and does not say that an item arrives.
+    assumptions:
+      - The memory model is release-acquire with relaxed accesses. It does not include load buffering.
+    config:
+      module: models/Spsc.tla
+      constants: {K: 4, SLACK: 0, push_load_tail: Relaxed, push_load_head: Acquire, push_store_tail: Release, pop_load_head: Relaxed, pop_load_tail: Acquire, pop_store_head: Release}
+      invariants: [Fifo, Capacity]
+      view: View
+    matrix:
+      N: [1, 2, 3]
+    controls:
+      - {id: relaxed-publish, title: "The producer publishes with Relaxed", set: {constants: {N: 2, push_store_tail: Relaxed}}}
+      - {id: relaxed-look, title: "The consumer looks with Relaxed", set: {constants: {N: 2, pop_load_tail: Relaxed}}}
+      - {id: too-much-room, title: "The producer sees one slot too many", set: {constants: {N: 2, SLACK: 1}, invariants: [Capacity]}}
+    narrate:
+      PushLoadHead: "The producer loads head and sees {act.val} freed slots."
+      PushWrite: "The producer writes item {act.val} into slot {act.slot}."
+      PushStoreTail: "The producer stores tail = {act.val}. This announces the item."
+      PopLoadTail: "The consumer loads tail and sees {act.val} published items."
+      PopRead: "The consumer reads slot {act.slot} and receives {act.val}. {race}"
+      PopStoreHead: "The consumer stores head = {act.val}. This announces a free slot."

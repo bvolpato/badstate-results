@@ -1,0 +1,56 @@
+{
+ "arch": "aarch64",
+ "attempt_id": "75875a8a98ba8763f2c88012",
+ "check": "lean",
+ "claim": "SO-001",
+ "engine": "lean",
+ "host": "w2",
+ "inputs": {
+  "BadstateAudit.lean": "0e76ef16fc9fb2a9dee6a03915c145645b99d09e3fe82da45aaefb8156c822a5",
+  "Sorting/MergeKeepsOrder.lean": "9f97a454d086dbccd11c28081d8d3ae178620aa816d0cebf003b52c4e9368494",
+  "Sorting/Spec.lean": "3350e8841ba0e603187ade893ba790c2a9bf1f478b146670b06e104c9aab243c",
+  "nanoda.json": "09849567d2991fceddfcd8560f2f76be3a1ea6c22e4d7b01756cfa31c01b54d9"
+ },
+ "job_id": "1f67d10329115301441607ca67cd0c1e710a6e291b22106d846677f3475d8d59",
+ "max_rss_mb": 21,
+ "os": "linux",
+ "outcome": {
+  "detail": "",
+  "obligation": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "control": false,
+   "error": "",
+   "file": "proofs/Sorting/MergeKeepsOrder.lean",
+   "id": "mergeKeepsOrder",
+   "kernel": true,
+   "proved": true,
+   "statement": "Sorting.MergeKeepsOrder",
+   "type": "Sorting.MergeKeepsAll → Sorting.MergeKeepsOrder",
+   "uses": [
+    "mergeKeepsAll"
+   ]
+  },
+  "stats": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "theorems": 1
+  },
+  "strength": "proved",
+  "summary": "Lean proved this statement.",
+  "verdict": "holds"
+ },
+ "role": "obligation",
+ "run_id": "published",
+ "sandbox": "sandbox",
+ "started": 1795824000.0,
+ "tools": {
+  "lean": "4.36.0"
+ },
+ "variant": "obligation:mergeKeepsOrder",
+ "wall_ms": 9570
+}

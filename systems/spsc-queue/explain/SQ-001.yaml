@@ -1,0 +1,27 @@
+claim: SQ-001
+author: the agent that built this system
+summary:
+- text: The queue has six accesses to shared counters, and each can be weak or strong. That gives 64 programs.
+  refs:
+  - check:tlc
+  - check:loom
+- text: 'Two independent checkers ran all 64. The model shares two of the six axes, because a thread always
+    reads its own last store, and Loom tests them. A TLA+ model of weak memory and Loom on the Rust code
+    agree on every point: 4 programs are safe and 60 have a data race.'
+  refs:
+  - check:tlc
+  - check:loom
+- text: The four safe programs differ only in how a thread loads its own counter, so that ordering does
+    not matter.
+  refs:
+  - check:tlc
+- text: Four orderings are needed. Two make a published item visible to the consumer. The other two make
+    a freed slot visible to the producer.
+  refs:
+  - check:loom
+next:
+- text: Can another design need fewer orderings per item? A queue with one flag per slot is a natural
+    next point for the lab.
+  refs: []
+- text: Loom and the model both leave out load buffering. A run with GenMC would close that gap.
+  refs: []
