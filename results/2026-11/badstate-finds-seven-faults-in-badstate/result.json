@@ -14,13 +14,13 @@
  ],
  "impact": "A restart forgot recorded attempts. A restart forgot attempts whose runner had died. One worker error failed every attempt of a host. A deletion that got no answer was not tried again. A runner that died after its result looked dead without one. A signal after a result turned it into a failure. A deletion that failed looked complete. Each of these has a test in the program. Logs of real runs, with killed processes, follow the rules of the model.",
  "lesson": "The first model was kinder than the code, and hid faults. A reader who did not write it saw that. A model needs a reader, and a log of the real program.",
- "limits": "The model has 1 job, 2 or 3 hosts, 4 attempts, and 2 faults. Five of the seven faults are controls of the model. The signal and the failed deletion are covered by tests and by assumptions. Three small gaps are known. A directory that nobody can list blocks the deletion of its attempt. Such an attempt keeps its host active. A run can return early after it lost a host, with a job left open. The program and its tests are not public yet.",
+ "limits": "The model has 1 job, 2 or 3 hosts, 4 attempts, and 2 faults. Five of the seven faults are controls of the model. The signal and the failed deletion are covered by tests and by assumptions. Three small gaps are known. A directory that nobody can list blocks the deletion of its attempt. Such an attempt keeps its host active. A run can return early after it lost a host, with a job left open.",
  "novelty": {
   "status": "known",
   "note": "Model checking a job queue is common practice.",
   "sources": []
  },
- "digest": "6cbbd3a8f00cbc935485f70138c21e6b3ebbf8f0f079cd3816ff7ad9a670acd8",
+ "digest": "773fef7ffc72f0a339d92a174e67552bbc89f79d6e6816ad3ad1925ba0952902",
  "engine": "0.1.0",
  "evidence": {
   "badstate-protocol/BP-001": {
@@ -196,7 +196,7 @@
   "rerun/badstate-protocol/BP-004-tlc/main/job/Protocol.tla": "7ee51fcfda3216de51ba201fa8e29d1d8ccd879bd88056954f2076305e1b79e2",
   "rerun/badstate-protocol/BP-004-tlc/main/job/Rules.tla": "a380bb097905cf1beaa21e1e0a9f89eb68f9694793a355603b6f7cb4415e51e2",
   "rerun/badstate-protocol/BP-004-tlc/main/run.sh": "2dd4f3cf61d18000905fbfb218ffb1c8a2f2623d5b96c0a618410958873a7d99",
-  "results/2026-11/badstate-finds-seven-faults-in-badstate/README.md": "557003da5a7316aa3481c47e8b5facf0eb0a33c8c5be06815dc78cb59461494a",
+  "results/2026-11/badstate-finds-seven-faults-in-badstate/README.md": "781656e075236ecdf3e0976ee93889773f78163c0b31e8374a4e80c79476cfa7",
   "systems/badstate-protocol/attempts/BP-001/13b98a41a056f526965a4796.json": "c79c3632028b7827373888d77aed0306c219e7f356fcd66831b8e62e5d080bea",
   "systems/badstate-protocol/attempts/BP-001/191097912da39c759857c15f.json": "9742637108fe06088582dadf0bf820f0470a35e06d33eca5d3717f5e0bb58f3a",
   "systems/badstate-protocol/attempts/BP-001/1be14873a1e0ba33bcdafb9b.json": "5d0c4be20621ebd8c5cdfc234d081f27a9fda4f77c14e0a352d23a75c07d3f03",

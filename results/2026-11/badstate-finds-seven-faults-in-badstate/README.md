@@ -121,7 +121,7 @@ Files: [systems/badstate-protocol](../../../systems/badstate-protocol)
 
 ## Limits
 
-The model has 1 job, 2 or 3 hosts, 4 attempts, and 2 faults. Five of the seven faults are controls of the model. The signal and the failed deletion are covered by tests and by assumptions. Three small gaps are known. A directory that nobody can list blocks the deletion of its attempt. Such an attempt keeps its host active. A run can return early after it lost a host, with a job left open. The program and its tests are not public yet.
+The model has 1 job, 2 or 3 hosts, 4 attempts, and 2 faults. Five of the seven faults are controls of the model. The signal and the failed deletion are covered by tests and by assumptions. Three small gaps are known. A directory that nobody can list blocks the deletion of its attempt. Such an attempt keeps its host active. A run can return early after it lost a host, with a job left open.
 
 ## Earlier work
 
@@ -137,4 +137,4 @@ Each script has the exact inputs and commands of one recorded run. It needs only
 - [BP-003, A log of a run with a killed controller, a dead runner, and a late result](../../../rerun/badstate-protocol/BP-003-crash)
 - [BP-004, A late result from a lost host](../../../rerun/badstate-protocol/BP-004-tlc)
 
-Evidence digest: `6cbbd3a8f00cbc935485f70138c21e6b3ebbf8f0f079cd3816ff7ad9a670acd8`
+Evidence digest: `773fef7ffc72f0a339d92a174e67552bbc89f79d6e6816ad3ad1925ba0952902`
